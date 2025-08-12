@@ -1,6 +1,6 @@
 ![UFMS-timbre\_2015.png][image1]
 
-# Especificação de Requisitos de Software  contraole de vendas de máquinas industriais
+# Especificação FRUFRUFRUFRU de Requisitos de Software  controle de vendas de máquinas industriais
 
 1. # **Introdução**
 
