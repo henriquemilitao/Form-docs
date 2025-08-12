@@ -40,23 +40,20 @@ As branches devem seguir um padrão claro para indicar o tipo de trabalho que es
 Utilizamos o padrão **Conventional Commits** para padronizar as mensagens de commit, tornando o histórico mais legível e permitindo a automação de ferramentas.
 
 ### Estrutura do Commit
-$\color{yellow}{\text{tipo}}$ $\color{green}{\text{({escopo, se necessário})}}$ :  $\color{gray}{\text{{breve descrição}}}$
-
-
-[corpo opcional]
+$\color{lightskyblue}{\text{tipo}}$ $\color{gray}{\text{({escopo, se necessário})}}$ :  $\color{gray}{\text{{breve descrição}}}$
 
 
 #### Tipos de Commit
 | Tipo | Descrição |
 |:---|:---|
-| $\color{yellow}{\text{feat}}$  | Adiciona uma nova funcionalidade |
-| $\color{yellow}{\text{fix}}$ | Corrige um bug |
-| $\color{yellow}{\text{docs}}$ | Alterações apenas na documentação |
-| $\color{yellow}{\text{style}}$ | Mudanças de formatação ou estilo de código |
-| $\color{yellow}{\text{refactor}}$ | Refatoração de código sem mudança de funcionalidade |
-| $\color{yellow}{\text{test}}$ | Adiciona ou corrige testes |
-| $\color{yellow}{\text{chore}}$ | Tarefas de build, automação ou ferramentas |
-| $\color{yellow}{\text{perf}}$ | Melhorias de performance |
+| $\color{lightskyblue}{\text{feat}}$  | Adiciona uma nova funcionalidade |
+| $\color{lightskyblue}{\text{fix}}$ | Corrige um bug |
+| $\color{lightskyblue}{\text{docs}}$ | Alterações apenas na documentação |
+| $\color{lightskyblue}{\text{style}}$ | Mudanças de formatação ou estilo de código |
+| $\color{lightskyblue}{\text{refactor}}$ | Refatoração de código sem mudança de funcionalidade |
+| $\color{lightskyblue}{\text{test}}$ | Adiciona ou corrige testes |
+| $\color{lightskyblue}{\text{chore}}$ | Tarefas de build, automação ou ferramentas |
+| $\color{lightskyblue}{\text{perf}}$ | Melhorias de performance |
 
 #### Exemplo de Mensagens
 - `feat(api): adicionado endpoint para cadastro de usuários`
