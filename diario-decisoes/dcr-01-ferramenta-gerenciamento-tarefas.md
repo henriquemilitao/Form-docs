@@ -40,11 +40,11 @@ de tarefas:
   - Visualização intuitiva de tarefas.
   - Falta de integração robusta com o Github, o que prejudica a
     rastreabilidade.
-    **Notion**
-    - Interface intuitiva, robusta e com diversar funcionalidades.
-    - Visualização e acompanhamentos de tarefas.
-    - Falta de integração com o github
-    - Problema com falta de padronização em relação ao Núcleo de Engenharia de Software.
+  **Notion**
+  - Interface intuitiva, robusta e com diversar funcionalidades.
+  - Visualização e acompanhamentos de tarefas.
+  - Falta de integração com o github
+  - Problema com falta de padronização em relação ao Núcleo de Engenharia de Software.
 - **Github Projects**:
   - Integração nativa e direta com repositórios de código do Github.
   - Funcionalidades como kanban, backlog e rastreabilidade de tarefas.
