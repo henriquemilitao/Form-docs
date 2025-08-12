@@ -2,7 +2,7 @@ const { google } = require('googleapis');
 const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
-const core = require('@actions/core'); // Importa a biblioteca para outputs do GitHub Actions
+const core = require('@actions/core');
 
 const credentials = {
   client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
@@ -20,10 +20,8 @@ const auth = new google.auth.GoogleAuth({
 const drive = google.drive({ version: 'v3', auth });
 const docs = google.docs({ version: 'v1', auth });
 
-// Função para extrair dados da tabela de metadados do final do documento
 function parseMetadataTable(markdownContent) {
   const metadata = {};
-  // Regex que procura pelo cabeçalho da tabela de metadados no final do documento
   const tableRegex = /\|\s*Metadado\s*\|\s*Valor\s*\|\n\|\s*:---.*\|\n([\s\S]*)/;
   const tableMatch = markdownContent.match(tableRegex);
 
@@ -50,6 +48,8 @@ async function syncDocs() {
     const mapping = yaml.load(mappingFile);
 
     let hasChanges = false;
+    let allCommitMessages = [];
+
     for (const doc of mapping.docs) {
       console.log(`\nSincronizando documento: ${doc.path}`);
 
@@ -78,24 +78,28 @@ async function syncDocs() {
 
       const filePath = path.join(__dirname, '../../', doc.path);
       
-      // Verifica se o arquivo já existe e se o conteúdo é diferente
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+
       if (fs.existsSync(filePath) && fs.readFileSync(filePath, 'utf8') === contentWithoutTable) {
         console.log('Conteúdo do arquivo não foi alterado. Nenhum commit necessário.');
       } else {
         fs.writeFileSync(filePath, contentWithoutTable);
         console.log(`Arquivo salvo em: ${filePath}`);
         hasChanges = true;
+        const commitMessage = `${path.basename(doc.path)}: ${metadata.versao || 'N/A'} - [${metadata.editores || 'N/A'}] - ${metadata.descricao || 'Atualização automática.'}`;
+        allCommitMessages.push(commitMessage);
       }
-
-      const commitMessage = `${path.basename(doc.path)}: ${metadata.versao || 'N/A'} - [${metadata.editores || 'N/A'}] - ${metadata.descricao || 'Atualização automática.'}`;
-      // Define a mensagem de commit como um output do passo
-      core.setOutput('commit_message', commitMessage);
     }
+
     if (hasChanges) {
+      const finalCommitMessage = allCommitMessages.join('\n\n');
+      core.setOutput('commit_message', finalCommitMessage);
       console.log('\nSincronização concluída com sucesso!');
     } else {
       console.log('\nNenhum documento foi alterado. Finalizando sem commits.');
+      core.setOutput('commit_message', 'docs: Nenhuma alteração na documentação.');
     }
+
   } catch (error) {
     core.setFailed(`Erro na sincronização: ${error.message}`);
     process.exit(1);
