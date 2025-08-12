@@ -1,4 +1,10 @@
+<div align="center">
+
+<img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
+
 # Padrões de Desenvolvimento e Fluxo de Trabalho
+
+</div>
 
 Este documento descreve as convenções e políticas de desenvolvimento para o projeto, incluindo nosso modelo de ramificação, fluxo de trabalho, padrões de commit e políticas de revisão de código.
 
