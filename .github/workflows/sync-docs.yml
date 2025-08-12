@@ -8,6 +8,10 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Adicione esta permissão
+      issues: write
+      pull-requests: write
     
     steps:
       - name: Checkout do Repositório
