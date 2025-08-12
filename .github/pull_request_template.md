@@ -1,3 +1,5 @@
+Título: [tipo]([escopo]): [descrição breve da mudança]
+
 ## O que foi alterado?
 
 Descreva de forma concisa e objetiva as mudanças feitas neste Pull Request.
