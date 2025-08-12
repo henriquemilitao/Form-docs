@@ -15,7 +15,6 @@ jobs:
 
       - name: Instalar Dependências e Executar o Script
         id: sync-step
-        # Navega para a pasta do script antes de executar os comandos
         run: |
           cd .github/scripts/
           npm install
@@ -28,4 +27,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: ${{ steps.sync-step.outputs.commit_message }}
-          file_pattern: '**/*.md'
+          file_pattern: 'GCS/*.md'
