@@ -1,0 +1,31 @@
+name: Sincronizar Documentos do Google Drive
+
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v3
+
+      - name: Instalar Dependências e Executar o Script
+        id: sync-step
+        # Navega para a pasta do script antes de executar os comandos
+        run: |
+          cd .github/scripts/
+          npm install
+          node sync.js
+        env:
+          GOOGLE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_EMAIL }}
+          GOOGLE_PRIVATE_KEY: ${{ secrets.GOOGLE_PRIVATE_KEY }}
+
+      - name: Commitar as Alterações
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: ${{ steps.sync-step.outputs.commit_message }}
+          file_pattern: '**/*.md'

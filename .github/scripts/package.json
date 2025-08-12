@@ -1,0 +1,12 @@
+{
+  "name": "google-docs-sync-script",
+  "version": "1.0.0",
+  "description": "Script para sincronizar Google Docs com o GitHub",
+  "main": "sync.js",
+  "private": true,
+  "dependencies": {
+    "googleapis": "^129.0.0",
+    "js-yaml": "^4.1.0",
+    "@actions/core": "^1.10.0"
+  }
+}
