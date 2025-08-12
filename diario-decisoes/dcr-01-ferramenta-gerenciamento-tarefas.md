@@ -40,7 +40,7 @@ de tarefas:
   - Visualização intuitiva de tarefas.
   - Falta de integração robusta com o Github, o que prejudica a
     rastreabilidade.
-  **Notion**
+  **Notion**:
   - Interface intuitiva, robusta e com diversar funcionalidades.
   - Visualização e acompanhamentos de tarefas.
   - Falta de integração com o github
