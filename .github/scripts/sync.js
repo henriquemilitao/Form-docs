@@ -53,14 +53,16 @@ function processAndReplaceBase64Images(markdownContent) {
     let nextImageNumber = existingFiles.length + 1;
 
     // ✨ CORRIGIDO: Regex para encontrar referências de link Base64 no rodapé ✨
-    // A regex agora é mais precisa para capturar o ID e o conteúdo Base64
-    const base64RefRegex = /(\[image\d+\]:\s*)(<data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
+    const base64RefRegex = /(\[.*?\]:\s*)(<data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
     
     // Usa uma função de substituição para lidar com cada match
     newContent = newContent.replace(base64RefRegex, (match, p1, p2, p3) => {
-        const base64Data = p2.split(',')[1];
+        const imageId = p1.replace(/[\[\]: ]/g, ''); // Ex: 'image1'
+        const base64Content = p2;
+        const base64Data = base64Content.split(',')[1];
         const buffer = Buffer.from(base64Data, 'base64');
         const hash = hashBuffer(buffer);
+
         let newFileName = null;
 
         if (assetsMapping[hash]) {
@@ -74,9 +76,9 @@ function processAndReplaceBase64Images(markdownContent) {
             nextImageNumber++;
         }
         
-        // ✨ CORREÇÃO CRUCIAL: Retorna a nova linha de referência com o caminho ABSOLUTO ✨
+        // ✨ CORREÇÃO CRUCIAL: Retorna a nova linha de referência com o caminho do arquivo ✨
         // Remove os `< >` da referência, pois não são necessários para caminhos de arquivo.
-        return `[${p1.replace(/[\[\]: ]/g, '')}]: /.assets/${newFileName}`;
+        return `${p1}./.assets/${newFileName}${p3}`;
     });
 
     return { content: newContent, hasNewImages };
