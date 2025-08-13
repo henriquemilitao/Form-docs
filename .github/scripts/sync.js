@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const core = require('@actions/core');
-const crypto = require('crypto'); // Para gerar hashes das imagens
+const crypto = require('crypto');
 
 const credentials = {
   client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
@@ -30,54 +30,52 @@ function hashBuffer(buffer) {
 /**
  * Lógica para gerenciar e substituir imagens em Base64 por referências de arquivo.
  * @param {string} markdownContent Conteúdo Markdown
- * @returns {{content: string, hasNewImages: boolean, processedImages: Map<string, string>}}
+ * @returns {{content: string, hasNewImages: boolean}}
  */
 function processAndReplaceBase64Images(markdownContent) {
-  let newContent = markdownContent;
-  let hasNewImages = false;
-  const processedImages = new Map(); // Mapeia o ID da imagem (ex: 'image1') para o nome do arquivo
+    let newContent = markdownContent;
+    let hasNewImages = false;
+    const assetsMapping = {};
 
-  if (!fs.existsSync(ASSETS_DIR)) {
-    fs.mkdirSync(ASSETS_DIR, { recursive: true });
-  }
+    if (!fs.existsSync(ASSETS_DIR)) {
+        fs.mkdirSync(ASSETS_DIR, { recursive: true });
+    }
 
-  // Encontra todas as referências de imagem em Base64
-  const base64RefRegex = /^\[(image\d+)\]: <(data:image\/png;base64,.*?)>$/gm;
-  let match;
-  let nextImageNumber = fs.readdirSync(ASSETS_DIR).length + 1;
-
-  while ((match = base64RefRegex.exec(markdownContent)) !== null) {
-    const imageId = match[1]; // Ex: 'image1'
-    const base64Data = match[2].split(',')[1];
-    const buffer = Buffer.from(base64Data, 'base64');
-    const hash = hashBuffer(buffer);
-
-    // Procura por um arquivo existente com o mesmo hash
-    let existingFileName = null;
+    // Pré-carrega o mapeamento de assets existentes
     const existingFiles = fs.readdirSync(ASSETS_DIR);
     for (const fileName of existingFiles) {
-        if (hashBuffer(fs.readFileSync(path.join(ASSETS_DIR, fileName))) === hash) {
-            existingFileName = fileName;
-            break;
+        const buffer = fs.readFileSync(path.join(ASSETS_DIR, fileName));
+        const hash = hashBuffer(buffer);
+        assetsMapping[hash] = fileName;
+    }
+    let nextImageNumber = existingFiles.length + 1;
+
+    // ✨ CORREÇÃO: Regex para encontrar referências de link Base64 no rodapé ✨
+    const base64RefRegex = /(\[image\d+\]: <)(data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
+    
+    // Usa uma função de substituição para lidar com cada match
+    newContent = newContent.replace(base64RefRegex, (match, p1, p2, p3) => {
+        const base64Data = p2.split(',')[1];
+        const buffer = Buffer.from(base64Data, 'base64');
+        const hash = hashBuffer(buffer);
+        let newFileName = null;
+
+        if (assetsMapping[hash]) {
+            newFileName = assetsMapping[hash];
+            console.log(`Imagem duplicada encontrada. Usando o arquivo existente: ./.assets/${newFileName}`);
+        } else {
+            newFileName = `image${nextImageNumber}.png`;
+            fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
+            assetsMapping[hash] = newFileName;
+            hasNewImages = true;
+            nextImageNumber++;
         }
-    }
+        
+        // ✨ CORREÇÃO CRUCIAL: Retorna a nova linha de referência com o caminho do arquivo ✨
+        return `${p1}./.assets/${newFileName}${p3}`;
+    });
 
-    if (existingFileName) {
-      // Se for duplicada, usa a referência do arquivo existente
-      newContent = newContent.replace(`[${imageId}]: <${match[2]}>`, `[${imageId}]: ./.assets/${existingFileName}`);
-      processedImages.set(imageId, `./.assets/${existingFileName}`);
-    } else {
-      // Se for nova, salva a imagem em .assets
-      const newFileName = `image${nextImageNumber}.png`;
-      fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
-      newContent = newContent.replace(`[${imageId}]: <${match[2]}>`, `[${imageId}]: ./.assets/${newFileName}`);
-      processedImages.set(imageId, `./.assets/${newFileName}`);
-      hasNewImages = true;
-      nextImageNumber++;
-    }
-  }
-
-  return { content: newContent, hasNewImages, processedImages };
+    return { content: newContent, hasNewImages };
 }
 
 /**
@@ -128,15 +126,14 @@ async function syncDocs() {
           .on('error', reject);
       });
 
-      // ✨ PONTO-CHAVE: Processa imagens antes de salvar o arquivo ✨
-      const { content: processedContent, hasNewImages } = processAndReplaceBase64Images(markdownContent);
+      const { content: processedContent, hasNewImages } = processAndReplaceBase64Images(markdownContent, doc.path);
       
       const filePath = path.join(__dirname, '../../', doc.path);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
 
       const existingContent = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
 
-      if (processedContent !== existingContent) {
+      if (processedContent !== existingContent || hasNewImages) {
         fs.writeFileSync(filePath, processedContent);
         console.log(`Arquivo salvo em: ${filePath}`);
         
