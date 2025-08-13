@@ -21,7 +21,9 @@ const auth = new google.auth.GoogleAuth({
 const drive = google.drive({ version: 'v3', auth });
 const docs = google.docs({ version: 'v1', auth });
 
-const ASSETS_DIR = path.join(__dirname, '../../.assets');
+// ✨ CORRIGIDO: O caminho do diretório .assets agora é ABSOLUTO e na RAIZ do repositório ✨
+const REPO_ROOT = path.join(__dirname, '../../');
+const ASSETS_DIR = path.join(REPO_ROOT, '.assets');
 
 function hashBuffer(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -50,8 +52,9 @@ function processAndReplaceBase64Images(markdownContent) {
     }
     let nextImageNumber = existingFiles.length + 1;
 
-    // ✨ CORREÇÃO: Regex para encontrar referências de link Base64 no rodapé ✨
-    const base64RefRegex = /(\[image\d+\]: <)(data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
+    // ✨ CORRIGIDO: Regex para encontrar referências de link Base64 no rodapé ✨
+    // A regex agora é mais precisa para capturar o ID e o conteúdo Base64
+    const base64RefRegex = /(\[image\d+\]:\s*)(<data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
     
     // Usa uma função de substituição para lidar com cada match
     newContent = newContent.replace(base64RefRegex, (match, p1, p2, p3) => {
@@ -62,7 +65,7 @@ function processAndReplaceBase64Images(markdownContent) {
 
         if (assetsMapping[hash]) {
             newFileName = assetsMapping[hash];
-            console.log(`Imagem duplicada encontrada. Usando o arquivo existente: ./.assets/${newFileName}`);
+            console.log(`Imagem duplicada encontrada. Usando o arquivo existente: .assets/${newFileName}`);
         } else {
             newFileName = `image${nextImageNumber}.png`;
             fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
@@ -71,8 +74,9 @@ function processAndReplaceBase64Images(markdownContent) {
             nextImageNumber++;
         }
         
-        // ✨ CORREÇÃO CRUCIAL: Retorna a nova linha de referência com o caminho do arquivo ✨
-        return `${p1}./.assets/${newFileName}${p3}`;
+        // ✨ CORREÇÃO CRUCIAL: Retorna a nova linha de referência com o caminho ABSOLUTO ✨
+        // Remove os `< >` da referência, pois não são necessários para caminhos de arquivo.
+        return `[${p1.replace(/[\[\]: ]/g, '')}]: /.assets/${newFileName}`;
     });
 
     return { content: newContent, hasNewImages };
@@ -99,7 +103,7 @@ function parseHistoryTable(markdownContent) {
  */
 async function syncDocs() {
   try {
-    const mappingPath = path.join(__dirname, '../../docs-mapping.yml');
+    const mappingPath = path.join(REPO_ROOT, 'docs-mapping.yml');
     const mappingFile = fs.readFileSync(mappingPath, 'utf8');
     const mapping = yaml.load(mappingFile);
 
@@ -126,9 +130,9 @@ async function syncDocs() {
           .on('error', reject);
       });
 
-      const { content: processedContent, hasNewImages } = processAndReplaceBase64Images(markdownContent, doc.path);
+      const { content: processedContent, hasNewImages } = processAndReplaceBase64Images(markdownContent);
       
-      const filePath = path.join(__dirname, '../../', doc.path);
+      const filePath = path.join(REPO_ROOT, doc.path);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
 
       const existingContent = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
