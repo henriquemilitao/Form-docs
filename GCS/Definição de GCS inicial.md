@@ -54,6 +54,8 @@ Nesta seção são descritos os principais conceitos relevantes para o domínio 
 
 **SQL** \- Structured Query Language;
 
+![][image2]
+
 5. # **Requisitos de Software**
 
 Nesta seção são descritos os requisitos textuais do produto. Na Seção 5.1 são descritos os requisitos funcionais. Na Seção 5.2 são descritos os requisitos não-funcionais.
@@ -62,7 +64,7 @@ Nesta seção são descritos os requisitos textuais do produto. Na Seção 5.1 s
 
 **CADASTRO** 
 
-1. \[Funcionário, Vendedor/Gerenciar cliente\] O sistema deve permitir a inclusão, alteração e remoção de Clientes (pessoa jurídica) com os seguintes atributos:  id, nome, razão social\*, CNPJ, CEP, endere��o(cidade, bairro, região, rua), numero, telefone comum, telefone celular\*, inscrição estadual , sócios\*; bem como de Clientes (pessoa física) com os seguintes atributos: id, nome, CPF, RG, Emissor RG, Estado civil, Sexo, Data Nascimento (\#\#/\#\#/\#\#\#\#), Nome Pai\*, Nome Mãe\*residência, renda.  
+1. \[Funcionário, Vendedor/Gerenciar cliente\] O sistema deve permitir a inclusão, alteração e remoção de Clientes (pessoa jurídica) com os seguintes atributos:  id, nome, razão social\*, CNPJ, CEP, endereço(cidade, bairro, região, rua), numero, telefone comum, telefone celular\*, inscrição estadual , sócios\*; bem como de Clientes (pessoa física) com os seguintes atributos: id, nome, CPF, RG, Emissor RG, Estado civil, Sexo, Data Nascimento (\#\#/\#\#/\#\#\#\#), Nome Pai\*, Nome Mãe\*residência, renda.  
    
 
 2. \[Vendedor/Gerenciar produto\] O sistema deve permitir a inclusão, alteração e remoção produtos, com os seguintes atributos: id, descrição, fornecedor, Categoria (seção, grupo, subgrupo), Data de cadastro, NCM, % de lucro, Custo, Preço Varejo, Usuário Última alteração;
@@ -160,4 +162,6 @@ Essa seção apresenta o histórico de versões desse documento.
 |  |  |  |  |
 |  |  |  |  |
 
-[image1]: ".assets/image4.png/"
+[image1]: ./.assets/image4.png>
+
+[image2]: ./.assets/image5.png>
