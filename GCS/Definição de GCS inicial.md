@@ -160,4 +160,4 @@ Essa seção apresenta o histórico de versões desse documento.
 |  |  |  |  |
 |  |  |  |  |
 
-[image1]: <./.assets/image4.png>
+[image1]: /.assets/image4.png
