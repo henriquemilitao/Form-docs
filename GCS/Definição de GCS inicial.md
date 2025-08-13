@@ -155,9 +155,9 @@ Essa seção apresenta o histórico de versões desse documento.
 
 | Versão | Publicação | Autor(es) | Resumo das alterações |
 | :---- | :---- | :---- | :---- |
-| 1.0 | 12/08/2025 | \- Matheus Nantes | Teste da alteração inicial geração de commit3  |
+| 1.0 | 12/08/2025 | \- Matheus Nantes | Teste da alteração inicial geração de commit3 |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
 
-[image1]: ./.assets/image1.png>
+[image1]: ./.assets/image4.png>
