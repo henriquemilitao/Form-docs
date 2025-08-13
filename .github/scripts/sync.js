@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const core = require('@actions/core');
-const crypto = require('crypto');
+const crypto = require('crypto'); // Para gerar hashes das imagens
 
 const credentials = {
   client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
@@ -24,59 +24,64 @@ const docs = google.docs({ version: 'v1', auth });
 const ASSETS_DIR = path.join(__dirname, '../../.assets');
 
 function hashBuffer(buffer) {
-    return crypto.createHash('sha256').update(buffer).digest('hex');
+  return crypto.createHash('sha256').update(buffer).digest('hex');
 }
 
 /**
  * Lógica para gerenciar e substituir imagens em Base64 por referências de arquivo.
  * @param {string} markdownContent Conteúdo Markdown
- * @returns {{content: string, hasNewImages: boolean}}
+ * @returns {{content: string, hasNewImages: boolean, processedImages: Map<string, string>}}
  */
 function processAndReplaceBase64Images(markdownContent) {
-    let newContent = markdownContent;
-    let hasNewImages = false;
-    const assetsMapping = {};
+  let newContent = markdownContent;
+  let hasNewImages = false;
+  const processedImages = new Map(); // Mapeia o ID da imagem (ex: 'image1') para o nome do arquivo
 
-    if (fs.existsSync(ASSETS_DIR)) {
-        const existingFiles = fs.readdirSync(ASSETS_DIR);
-        for (const fileName of existingFiles) {
-            const buffer = fs.readFileSync(path.join(ASSETS_DIR, fileName));
-            const hash = hashBuffer(buffer);
-            assetsMapping[hash] = fileName;
+  if (!fs.existsSync(ASSETS_DIR)) {
+    fs.mkdirSync(ASSETS_DIR, { recursive: true });
+  }
+
+  // Encontra todas as referências de imagem em Base64
+  const base64RefRegex = /^\[(image\d+)\]: <(data:image\/png;base64,.*?)>$/gm;
+  let match;
+  let nextImageNumber = fs.readdirSync(ASSETS_DIR).length + 1;
+
+  while ((match = base64RefRegex.exec(markdownContent)) !== null) {
+    const imageId = match[1]; // Ex: 'image1'
+    const base64Data = match[2].split(',')[1];
+    const buffer = Buffer.from(base64Data, 'base64');
+    const hash = hashBuffer(buffer);
+
+    // Procura por um arquivo existente com o mesmo hash
+    let existingFileName = null;
+    const existingFiles = fs.readdirSync(ASSETS_DIR);
+    for (const fileName of existingFiles) {
+        if (hashBuffer(fs.readFileSync(path.join(ASSETS_DIR, fileName))) === hash) {
+            existingFileName = fileName;
+            break;
         }
+    }
+
+    if (existingFileName) {
+      // Se for duplicada, usa a referência do arquivo existente
+      newContent = newContent.replace(`[${imageId}]: <${match[2]}>`, `[${imageId}]: ./.assets/${existingFileName}`);
+      processedImages.set(imageId, `./.assets/${existingFileName}`);
     } else {
-        fs.mkdirSync(ASSETS_DIR, { recursive: true });
+      // Se for nova, salva a imagem em .assets
+      const newFileName = `image${nextImageNumber}.png`;
+      fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
+      newContent = newContent.replace(`[${imageId}]: <${match[2]}>`, `[${imageId}]: ./.assets/${newFileName}`);
+      processedImages.set(imageId, `./.assets/${newFileName}`);
+      hasNewImages = true;
+      nextImageNumber++;
     }
+  }
 
-    const base64ImageRegex = /!\[.*?]\((data:image\/png;base64,.*?)\)/g;
-    let match;
-    let nextImageNumber = fs.readdirSync(ASSETS_DIR).length + 1;
-
-    while ((match = base64ImageRegex.exec(markdownContent)) !== null) {
-        const base64Data = match[1].split(',')[1];
-        const buffer = Buffer.from(base64Data, 'base64');
-        const hash = hashBuffer(buffer);
-
-        if (assetsMapping[hash]) {
-            const existingFileName = assetsMapping[hash];
-            newContent = newContent.replace(match[1], `./.assets/${existingFileName}`);
-        } else {
-            const newFileName = `image${nextImageNumber}.png`;
-            fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
-            assetsMapping[hash] = newFileName;
-            newContent = newContent.replace(match[1], `./.assets/${newFileName}`);
-            hasNewImages = true;
-            nextImageNumber++;
-        }
-    }
-    
-    return { content: newContent, hasNewImages };
+  return { content: newContent, hasNewImages, processedImages };
 }
 
 /**
  * Analisa a tabela de histórico de versões do documento Markdown.
- * @param {string} markdownContent
- * @returns {{ version: string, authors: string[], summary: string } | null}
  */
 function parseHistoryTable(markdownContent) {
     const historyTableRegex = /\|\s*Versão\s*\|\s*Publicação\s*\|\s*Autor\(es\)\s*\|\s*Resumo das alterações\s*\|\n(?:\|.*\|)+\n(\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*([\s\S]*?)\s*\|\s*(.*?)\s*\|)/;
@@ -123,15 +128,9 @@ async function syncDocs() {
           .on('error', reject);
       });
 
+      // ✨ PONTO-CHAVE: Processa imagens antes de salvar o arquivo ✨
       const { content: processedContent, hasNewImages } = processAndReplaceBase64Images(markdownContent);
-      if (hasNewImages) {
-          filesToCommit.push(ASSETS_DIR);
-          console.log('Novas imagens encontradas e salvas em .assets/.');
-      }
-
-      const historyEntry = parseHistoryTable(processedContent);
-      console.log('Histórico extraído:', historyEntry);
-
+      
       const filePath = path.join(__dirname, '../../', doc.path);
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
 
@@ -141,12 +140,16 @@ async function syncDocs() {
         fs.writeFileSync(filePath, processedContent);
         console.log(`Arquivo salvo em: ${filePath}`);
         
+        const historyEntry = parseHistoryTable(processedContent);
         if (historyEntry) {
             const commitTitle = historyEntry.summary.trim();
             const commitBody = `Versão: ${historyEntry.version}\nAutor(es): ${historyEntry.authors.join(', ')}`;
             const fullMessage = `${commitTitle}\n\n${commitBody}`;
             allCommitMessages.push(fullMessage);
             filesToCommit.push(filePath);
+            if (hasNewImages) {
+                filesToCommit.push(ASSETS_DIR);
+            }
             hasChanges = true;
         } else {
             console.log(`AVISO: Tabela de histórico não encontrada ou inválida para "${doc.path}". Nenhuma mensagem de commit automática será gerada.`);
