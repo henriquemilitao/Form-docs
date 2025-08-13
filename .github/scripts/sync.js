@@ -5,6 +5,7 @@ const yaml = require('js-yaml');
 const core = require('@actions/core');
 const crypto = require('crypto');
 
+// Configuração de credenciais do Google
 const credentials = {
   client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
   private_key: process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n'),
@@ -21,14 +22,25 @@ const auth = new google.auth.GoogleAuth({
 const drive = google.drive({ version: 'v3', auth });
 const docs = google.docs({ version: 'v1', auth });
 
+// Caminhos dos diretórios
 const REPO_ROOT = path.join(__dirname, '../../');
 const ASSETS_DIR = path.join(REPO_ROOT, '.assets');
 const ASSETS_REF_FILE = path.join(ASSETS_DIR, 'image_hashes.json');
 
+/**
+ * Calcula o hash SHA-256 de um buffer.
+ * @param {Buffer} buffer
+ * @returns {string} Hash SHA-256
+ */
 function hashBuffer(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
 }
 
+/**
+ * Lógica para gerenciar e substituir imagens em Base64 por referências de arquivo.
+ * @param {string} markdownContent Conteúdo Markdown
+ * @returns {{content: string, hasNewImages: boolean}}
+ */
 function processAndReplaceBase64Images(markdownContent) {
   console.log('--- INICIANDO PROCESSAMENTO DE IMAGENS ---');
   let newContent = markdownContent;
@@ -41,6 +53,7 @@ function processAndReplaceBase64Images(markdownContent) {
     console.log(`Diretório .assets já existe em ${ASSETS_DIR}.`);
   }
   
+  // Carrega o cache de hashes de imagens existentes, se o arquivo existir
   let assetsMapping = {};
   if (fs.existsSync(ASSETS_REF_FILE)) {
     console.log(`Arquivo de hashes encontrado em ${ASSETS_REF_FILE}. Carregando...`);
@@ -54,25 +67,26 @@ function processAndReplaceBase64Images(markdownContent) {
     console.log('Arquivo de hashes não encontrado. Iniciando um novo cache.');
   }
 
+  // Mapeamento inverso para busca de hash -> nome do arquivo
   const hashToFilename = {};
   for (const [filename, hash] of Object.entries(assetsMapping)) {
     hashToFilename[hash] = filename;
   }
+  
+  const existingFiles = fs.readdirSync(ASSETS_DIR);
+  let nextImageNumber = existingFiles.filter(f => f !== path.basename(ASSETS_REF_FILE)).length + 1;
 
-  let nextImageNumber = fs.readdirSync(ASSETS_DIR).filter(f => f !== 'image_hashes.json').length + 1;
-  console.log(`Próximo número de imagem disponível: ${nextImageNumber}`);
-
+  // Regex para encontrar referências de link Base64 no rodapé
   const base64RefRegex = /(\[.*?\]:\s*)(<data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
-  let newImagesFound = [];
-
+  
+  // Usa uma função de substituição para lidar com cada match
   newContent = newContent.replace(base64RefRegex, (match, p1, p2, p3) => {
-    const imageId = p1.replace(/[\[\]: ]/g, '');
     const base64Content = p2;
     const base64Data = base64Content.split(',')[1];
     const buffer = Buffer.from(base64Data, 'base64');
     const hash = hashBuffer(buffer);
 
-    console.log(`  - Processando referência [${imageId}]. Hash calculado: ${hash.substring(0, 10)}...`);
+    console.log(`  - Processando referência. Hash calculado: ${hash.substring(0, 10)}...`);
 
     let newFileName = null;
     let isDuplicate = !!hashToFilename[hash];
@@ -83,31 +97,48 @@ function processAndReplaceBase64Images(markdownContent) {
     } else {
       newFileName = `image${nextImageNumber}.png`;
       fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
-      assetsMapping[newFileName] = hash;
-      newImagesFound.push(newFileName);
+      assetsMapping[newFileName] = hash; // Salva o novo hash no cache
       hasNewImages = true;
       nextImageNumber++;
       console.log(`    -> Nova imagem encontrada. Salvando como: .assets/${newFileName}`);
     }
     
-    return `[${imageId}]: ./.assets/${newFileName}`;
+    // Retorna a nova linha de referência com o caminho do arquivo
+    return `${p1}./.assets/${newFileName}${p3}`;
   });
 
-  if (newImagesFound.length > 0) {
-      console.log(`Novas imagens salvas: ${newImagesFound.join(', ')}`);
-      // Re-escreve o arquivo de hashes
-      fs.writeFileSync(ASSETS_REF_FILE, JSON.stringify(assetsMapping, null, 2));
-      console.log('Arquivo de hashes atualizado.');
+  if (hasNewImages) {
+    console.log(`Novas imagens salvas. Re-escrevendo o arquivo de hashes...`);
+    fs.writeFileSync(ASSETS_REF_FILE, JSON.stringify(assetsMapping, null, 2));
+    console.log('Arquivo de hashes atualizado.');
   } else {
-      console.log('Nenhuma nova imagem Base64 encontrada para salvar.');
+    console.log('Nenhuma nova imagem Base64 encontrada para salvar.');
   }
 
   console.log('--- FIM DO PROCESSAMENTO DE IMAGENS ---');
   return { content: newContent, hasNewImages };
 }
 
-// ... (Restante do script) ...
+/**
+ * Analisa a tabela de histórico de versões do documento Markdown.
+ */
+function parseHistoryTable(markdownContent) {
+    // Escapa os parênteses para que eles sejam tratados como literais
+    const historyTableRegex = /\|\s*Versão\s*\|\s*Publicação\s*\|\s*Autor\(es\)\s*\|\s*Resumo das alterações\s*\|\n(?:\|.*\|)+\n(\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*([\s\S]*?)\s*\|\s*(.*?)\s*\|)/;
+    const match = markdownContent.match(historyTableRegex);
 
+    if (match && match[2] && match[4] && match[5]) {
+        const version = match[2].trim();
+        const authors = match[4].trim().split('\n').map(a => a.trim().replace(/^- /g, ''));
+        const summary = match[5].trim();
+        return { version, authors, summary };
+    }
+    return null;
+}
+
+/**
+ * Lógica principal de sincronização de documentos.
+ */
 async function syncDocs() {
   try {
     const mappingPath = path.join(REPO_ROOT, 'docs-mapping.yml');
@@ -174,8 +205,7 @@ async function syncDocs() {
         console.log(`=> Conteúdo do arquivo não foi alterado. Nenhum commit necessário.`);
       }
     }
-    
-    // ... (restante da lógica de commit e saída) ...
+
     if (hasChanges || filesToCommit.length > 0) {
       const finalCommitMessage = allCommitMessages.join('\n\n');
       core.setOutput('commit_message', finalCommitMessage || 'docs: Sincronização automática de documentos.');
