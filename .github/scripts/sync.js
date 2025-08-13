@@ -88,7 +88,7 @@ function processAndReplaceBase64Images(markdownContent) {
  * Analisa a tabela de histórico de versões do documento Markdown.
  */
 function parseHistoryTable(markdownContent) {
-    const historyTableRegex = /\|\s*Versão\s*\|\s*Publicação\s*\|\s*Autor\(es\)\s*\|\s*Resumo das alterações\s*\|\n(?:\|.*\|)+\n(\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*([\s\S]*?)\s*\|\s*(.*?)\s*\|)/;
+    const historyTableRegex = /\|\s*Versão\s*\|\s*Publicação\s*\|\s*Autor\(es)\s*\|\s*Resumo das alterações\s*\|\n(?:\|.*\|)+\n(\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*([\s\S]*?)\s*\|\s*(.*?)\s*\|)/;
     const match = markdownContent.match(historyTableRegex);
 
     if (match && match[2] && match[4] && match[5]) {
