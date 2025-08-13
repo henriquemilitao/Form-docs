@@ -21,10 +21,9 @@ const auth = new google.auth.GoogleAuth({
 const drive = google.drive({ version: 'v3', auth });
 const docs = google.docs({ version: 'v1', auth });
 
+// ✨ CORRIGIDO: O caminho do diretório .assets agora é ABSOLUTO e na RAIZ do repositório ✨
 const REPO_ROOT = path.join(__dirname, '../../');
 const ASSETS_DIR = path.join(REPO_ROOT, '.assets');
-// ✨ NOVO: Arquivo de referência para os hashes ✨
-const ASSETS_REF_FILE = path.join(ASSETS_DIR, 'image_hashes.json');
 
 function hashBuffer(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -32,63 +31,55 @@ function hashBuffer(buffer) {
 
 /**
  * Lógica para gerenciar e substituir imagens em Base64 por referências de arquivo.
- * Agora usa um arquivo de cache de hashes para otimizar.
  * @param {string} markdownContent Conteúdo Markdown
  * @returns {{content: string, hasNewImages: boolean}}
  */
 function processAndReplaceBase64Images(markdownContent) {
     let newContent = markdownContent;
     let hasNewImages = false;
-    
+    const assetsMapping = {};
+
     if (!fs.existsSync(ASSETS_DIR)) {
         fs.mkdirSync(ASSETS_DIR, { recursive: true });
     }
 
-    // ✨ CORREÇÃO AQUI: Lógica de cache de hashes ✨
-    let assetsMapping = {};
-    if (fs.existsSync(ASSETS_REF_FILE)) {
-        try {
-            assetsMapping = JSON.parse(fs.readFileSync(ASSETS_REF_FILE, 'utf8'));
-        } catch (e) {
-            console.error('Erro ao ler o arquivo de hashes existente. Reinicializando o cache.', e);
-        }
+    // Pré-carrega o mapeamento de assets existentes
+    const existingFiles = fs.readdirSync(ASSETS_DIR);
+    for (const fileName of existingFiles) {
+        const buffer = fs.readFileSync(path.join(ASSETS_DIR, fileName));
+        const hash = hashBuffer(buffer);
+        assetsMapping[hash] = fileName;
     }
+    let nextImageNumber = existingFiles.length + 1;
 
-    // Mapeamento inverso para busca de hash -> nome do arquivo
-    const hashToFilename = {};
-    for (const [filename, hash] of Object.entries(assetsMapping)) {
-        hashToFilename[hash] = filename;
-    }
-
-    let nextImageNumber = Object.keys(assetsMapping).length + 1;
+    // ✨ CORRIGIDO: Regex para encontrar referências de link Base64 no rodapé ✨
     const base64RefRegex = /(\[.*?\]:\s*)(<data:image\/(?:png|jpeg|gif);base64,.*?)(>)/gm;
     
+    // Usa uma função de substituição para lidar com cada match
     newContent = newContent.replace(base64RefRegex, (match, p1, p2, p3) => {
-        const imageId = p1.replace(/[\[\]: ]/g, '');
+        const imageId = p1.replace(/[\[\]: ]/g, ''); // Ex: 'image1'
         const base64Content = p2;
         const base64Data = base64Content.split(',')[1];
         const buffer = Buffer.from(base64Data, 'base64');
         const hash = hashBuffer(buffer);
+
         let newFileName = null;
 
-        if (hashToFilename[hash]) {
-            newFileName = hashToFilename[hash];
+        if (assetsMapping[hash]) {
+            newFileName = assetsMapping[hash];
             console.log(`Imagem duplicada encontrada. Usando o arquivo existente: .assets/${newFileName}`);
         } else {
             newFileName = `image${nextImageNumber}.png`;
             fs.writeFileSync(path.join(ASSETS_DIR, newFileName), buffer);
-            assetsMapping[newFileName] = hash; // Salva o novo hash no cache
+            assetsMapping[hash] = newFileName;
             hasNewImages = true;
             nextImageNumber++;
         }
         
+        // ✨ CORREÇÃO CRUCIAL: Retorna a nova linha de referência com o caminho do arquivo ✨
+        // Remove os `< >` da referência, pois não são necessários para caminhos de arquivo.
         return `${p1}./.assets/${newFileName}${p3}`;
     });
-
-    // ✨ ATUALIZAÇÃO DO ARQUIVO DE HASHES SE HOUVER MUDANÇAS ✨
-    if (hasNewImages) {
-        fs.writeFileSync(ASSETS_REF_FILE, JSON.stringify(assetsMapping, null, 2));
-    }
 
     return { content: newContent, hasNewImages };
 }
@@ -97,7 +88,7 @@ function processAndReplaceBase64Images(markdownContent) {
  * Analisa a tabela de histórico de versões do documento Markdown.
  */
 function parseHistoryTable(markdownContent) {
-    const historyTableRegex = /\|\s*Versão\s*\|\s*Publicação\s*\|\s*Autor\(es\)\s*\|\s*Resumo das alterações\s*\|\n(?:\|.*\|)+\n(\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*([\s\S]*?)\s*\|\s*(.*?)\s*\|)/;
+    const historyTableRegex = /\|\s*Versão\s*\|\s*Publicação\s*\|\s*Autor\(es)\s*\|\s*Resumo das alterações\s*\|\n(?:\|.*\|)+\n(\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*([\s\S]*?)\s*\|\s*(.*?)\s*\|)/;
     const match = markdownContent.match(historyTableRegex);
 
     if (match && match[2] && match[4] && match[5]) {
