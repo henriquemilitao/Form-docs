@@ -164,6 +164,6 @@ Essa seção apresenta o histórico de versões desse documento.
 |  |  |  |  |
 |  |  |  |  |
 
-[image1]: ./.assets/image4.png>
+[image1]: ./.assets/image4.png
 
-[image2]: ./.assets/image5.png>
+[image2]: ./.assets/image5.png
