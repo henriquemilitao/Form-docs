@@ -149,6 +149,8 @@ Nesta seção são descritos os requisitos textuais do produto. Na Seção 5.1 s
 
 18. O sistema deve ser capaz de armazenar os dados em base de dados Oracle, Postgree ou MySQL..
 
+![UFMS-timbre\_2015.png][image1]
+
 # 
 
 6. # **Histórico de versões do documento**
