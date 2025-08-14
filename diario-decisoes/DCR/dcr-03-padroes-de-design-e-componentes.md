@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [DCR-04] Padrões de Design e Componentes: Figma e Material-UI
+## [DCR-03] Padrões de Design e Componentes: Figma e Material-UI
 
 </div>
 
