@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [DCR-02] Stack Tecnológica: React/TSX e NestJS
+## [ADR-01] Stack Tecnológica: React/TSX e NestJS
 
 </div>
 
@@ -70,3 +70,4 @@ Essa escolha foi motivada pela coerência técnica, pois ambos os frameworks sã
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | - Matheus Nantes |
+| 2.0 | 14/08/2025 | Revisão e alteração para ADR | -Cauê Moraes |
