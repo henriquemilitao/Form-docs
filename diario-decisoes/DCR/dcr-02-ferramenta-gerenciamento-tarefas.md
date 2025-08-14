@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [DCR-01] Ferramenta de Gerência de Tarefas
+## [DCR-02] Ferramenta de Gerência de Tarefas
 
 </div>
 
@@ -41,10 +41,10 @@ de tarefas:
   - Falta de integração robusta com o Github, o que prejudica a
     rastreabilidade.
 - **Notion**:
-  - Interface intuitiva, robusta e com diversas funcionalidades.
+  - Interface intuitiva, robusta e com diversar funcionalidades.
   - Visualização e acompanhamentos de tarefas.
   - Falta de integração com o github
-  - Problema com falta de padronização em relação ao diferentes projetos administrados pelo Núcleo de Engenharia de Software.
+  - Problema com falta de padronização em relação ao Núcleo de Engenharia de Software.
 - **Github Projects**:
   - Integração nativa e direta com repositórios de código do Github.
   - Funcionalidades como kanban, backlog e rastreabilidade de tarefas.
