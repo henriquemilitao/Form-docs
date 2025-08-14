@@ -21,17 +21,15 @@ Este documento auxilia os envolvidos no projeto a compreender os aspectos arquit
 
 #### 2.1. Restrições do sistema
 
-<!-- As tecnologias serão definidas amanhã, e elas ditarão quais padrões arquiteturais serão utilizados -->
+- Banco de Dados – MySQL: O banco de dados utilizado será o MySQL. A decisão foi baseada pela sua facilidade de desenvolvimento e implementação, também se destaca a rapidez das operações.
 
-- Framework – CakePHP: O backend do sistema será desenvolvido utilizando o framework CakePHP. A escolha foi motivada pela necessidade de compatibilidade e integração com os demais sistemas já utilizados pela equipe de TI dos proponentes, que irá manter o sistema depois de finalizado. Isso facilitará a manutenção e padronização do código dentro do ambiente institucional.
+- Frontend – React (com TypeScript): O frontend será desenvolvido utilizando o React, por ser uma tecnologia que trabalha em componentes, esse framework nos possibilita criar interfaces intuitivas, ideal para os diferentes tipos de usuários. Essa escolha também permite maior compatibilidade entre as tecnologias já utilizadas, facilitando a manutenção do sistema.
 
-- Banco de Dados – PostgreSQL: O banco de dados utilizado será o PostgreSQL. A decisão foi baseada na infraestrutura já existente na instituição, garantindo melhor suporte e compatibilidade no gerenciamento de dados.
+- Backend – NestJS: O backend será desenvolvido com NestJS, por ser uma tecnologia de alta escalabilidade (ponto destacado pelos proponentes) e modularidade, enquanto ainda oferece suporte para a escolha do banco de dados.
 
-- Frontend – Vue.js: O frontend será desenvolvido utilizando o Vue.js, também devido à adoção dessa tecnologia pela equipe de ti dos proponentes. Essa escolha permite maior compatibilidade entre as tecnologias já utilizadas, facilitando a manutenção do sistema.
+- Padrão Arquitetural – 3-tiers (Backend): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web.
 
-- Padrão Arquitetural – MVC (Backend): O padrão MVC (Model-View-Controller) é uma decisão arquitetural desencadeada pela escolha da utilização do framework CakePHP.
-
-- Padrão Arquitetural – MVVM (Frontend): O Padrão MVVM (Model-View-ViewModel) foi escolhido para separar a lógica de negócios da interface do usuário, aproveitando a reatividade do Vue.js.
+- Padrão Arquitetural – Single Page Application (Frontend): O Padrão SPA (Single Page Application) foi escolhido por ser um padrão altamente compatível com o framework React.
 
 ### 3. Representação arquitetural
 
@@ -81,3 +79,9 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 </p><div align="center">
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
+
+### Revisões
+
+| Versão | Data | Descrição | Responsável |
+| :---- | :---- | :---- | :---- |
+| 1.0 | 14/08/2025 | Versão inicial | Sidney Kenzo |
