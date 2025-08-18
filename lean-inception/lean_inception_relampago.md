@@ -30,112 +30,80 @@ Para efetivamente identificar as funcionalidades de um sistema, consideramos imp
 
 Uma persona representa um usuário do sistema, descrevendo não só o seu papel, mas também suas necessidades específicas. Isto cria uma representação realística de usuários, auxiliando o time a descrever funcionalidades do ponto de vista de quem interagirá com o produto final.
 
-##### Features
-
-Feature é um agrupamento de funcionalidades afins. Tal agrupamento nos ajuda com a compreensão sobre o requisito como um todo, bem como das suas partes menores e complementares. O entendimento de feature vai variar de time para time. O importante é que tal agrupamento faça sentido para aquela equipe.
-
-##### Feature Mapping
-
-A partir de um conjunto de features precisamos elaborar um plano de execução. Para isto, adicionamos dados de capacidade da equipe, sequenciamento lógico, prioridade e tempo. O feature mapping é uma representação visual deste plano.
 
 ### 3. Agenda
 
-|   Data/Hora    | Duração prevista | Atividade                                    |
+|   Data/Hora    | Duração prevista | Atividade                                    |
 | :------------: | :--------------: | -------------------------------------------- |
-| 11/08/25 16h30 |      5 min       | Construindo o burn-up da Inception Relâmpago |
-|                |      15 min      | Visão do produto                             |
-|                |      10 min      | Esclarecendo Objetivos                       |
-|                |      10 min      | Identificando Personas                       |
-|                |      15 min      | Descobrindo as Features                      |
-|                |                  |                                              |
-| COLOCAR DATA E HORA |      30 min      | Revisão técnica das Features                 |
-|                |      20 min      | Criação do Feature Mapping                   |
+| 11/08/25 16h30 |      5 min       | Construindo o burn-up da Inception Relâmpago |
+|                |      15 min      | Visão do produto                             |
+|                |      10 min      | Esclarecendo Objetivos                       |
+|                |      10 min      | Identificando Personas                       |
+|                |      15 min      | Descobrindo as Features                      |
+|                |                  |                                              |
+| 18/08/25 17h00 |      30 min      | Revisão técnica das Features                 |
+|                |      20 min      | Criação do Feature Mapping                   |
 
 ### 4. Visão do produto
 
-|                   |                                            |
+|                   |                                            |
 | :---------------: | ------------------------------------------ |
-|       Para        | `Pesquisadores da área de saúde`                          |
-|       Cujo        | `O problema está relacionado ao calculo dos custos da captação, processamento preservação e distribuição de córneas para transplante`     |
-|         O         | `TRANSCORNEA CUSTOS`                        |
-|       É um        | `Software web`                   |
-|        Que        | `Calcula os custos de manutenção de córnea e registra informações sobre os doadores.` |
-| Diferentemente da | `N/A`            |
-|  O nosso produto  | `N/A`                        |
+|       Para        | `Profissionais de Bancos de Olhos (enfermeiros, médicos e técnicos) e pesquisadores da área de saúde`                          |
+|       Cujo        | `O problema está relacionado à necessidade de registrar de forma estruturada todas as etapas do processo de doação de córneas e calcular os custos associados.` |
+|         O         | `TRANSCORNEA CUSTOS`                        |
+|       É um        | `Software web`                   |
+|        Que        | `Rastreia e gerencia o processo de doação de córneas, desde a captação até a liberação para transplante, e calcula os custos de manutenção.` |
+| Diferentemente da | `Sistemas de registros manuais em papel ou planilhas descentralizadas` |
+|  O nosso produto  | `Oferece um banco de dados centralizado, com formulários padronizados para cada etapa, garantindo a rastreabilidade completa e a integridade dos dados para fins de gestão e pesquisa.` |
 
 #### 4.2. É/Não é, Faz/Não faz
 
-| É                  | Não é                  |
+| É                  | Não é                  |
 | ------------------ | ---------------------- |
-| `Calculadora de custos para córneas` | ` Tomador de decisões` |
-| `Banco de dados sobre doadores e córneas` | ` ... ` |
+| `Uma ferramenta de registro e rastreabilidade de doações de córnea` | `Um sistema de gestão de filas de transplante` |
+| `Uma calculadora de custos para o processo de córneas` | `Um prontuário eletrônico do doador ou receptor` |
+| `Um banco de dados para pesquisa sobre doadores e córneas` | `Um tomador de decisões clínicas automatizado` |
 
-| Faz               | Não faz               |
+| Faz               | Não faz               |
 | ----------------- | --------------------- |
-| `Calcula custos de armazenamento/processamento de cada córnea cadastrada ` | `Armazena e gerencia dados individuais de cada córnea` |
-| ` Armazena e gerencia dados individuais de cada córnea ` | `...` |
-| ` Armazena e gerencia dados individuais de cada doador ` | `...` |
+| `Registra todas as etapas do processo, desde a notificação do óbito até a liberação do tecido` | `Gerencia a logística de transporte da equipe ou do tecido` |
+| `Armazena e gerencia dados sociodemográficos e clínicos de cada doador` | `Realiza a análise sorológica dos exames` |
+| `Permite a avaliação e classificação dos globos oculares e córneas em múltiplos estágios` | `Agenda cirurgias de transplante` |
+| `Calcula custos de armazenamento/processamento de cada córnea cadastrada` | `Controla o estoque de insumos do banco de olhos` |
 
 ### 5. Objetivos
 
-| Objetivo maior       | Objetivo       | Descrição |
+| Objetivo maior       | Objetivo       | Descrição |
 | -------------------- | -------------- | --------- |
-| `Auxiliar na tomada de decisão de custos` | `Armazenar dados de uma córnea` |           |
-|                      | `Calcular e retomar o valor de custo` |           |
-|                      | `Proporcionar rastreabilidade para cada doador` |           |
-| `Padronização dos dados`|  |           |
-| `Gerar relatórios para tomada de decisão`| `Visualização facilitada dos dados` |           |
+| `Registro de doador` | `Registrar triagem sociodemográfica do doador` | Capturar informações obrigatórias como código de rastreio, data e hora do óbito, raça/cor, data de nascimento (com cálculo automático de idade), sexo, causa e fisiologia da morte, e local do óbito. |
+|                      | `Registrar Triagem física do doador` | Registrar de forma não obrigatória a avaliação física do doador, incluindo condições oculares (hematoma, trauma) e sistêmicas (infecções, tatuagens, edemas, etc.). |
+|                      | `Registrar Dados de enucleação.` | Documentar a equipe que realizou a entrevista (OPO, CIHDOT, Banco de Olhos), data, hora e local da enucleação, se a retirada foi unilateral ou bilateral, e o local da coleta de sangue. Inclui o rastreio obrigatório das temperaturas da caixa térmica na saída, no local e no retorno ao banco. |
+| `Recepção em banco de olhos`| `Recepção e conferencia` | Executar a conferência obrigatória dos rótulos, da integridade do frasco e registrar a data e hora de chegada do globo ocular no banco. |
+|                      | `Avaliação de globo ocular` | Registrar a avaliação obrigatória do globo ocular em lâmpada de fenda, classificando 13 critérios em uma escala de 0 a 4 para determinar o desfecho: "REALIZAR PROCESSAMENTO" ou "DESCARTAR GLOBO". Esta etapa é realizada separadamente para o olho direito e esquerdo. |
+|                      | `Processamento e acondicionamento`| Registrar a data e hora do processamento, o profissional responsável (enfermeiro, técnico, médico), e o meio de armazenamento utilizado (ex: OPTISOL-GS). A contagem de 14 dias de validade da córnea inicia-se a partir do acondicionamento. |
+| `Avaliação de córnea`| `Primeira avaliação da córnea` | Registrar a primeira avaliação morfológica da córnea preservada, classificando múltiplos parâmetros (ex: defeito epitelial, edema estromal) em uma escala de 0 a 4. O resultado pode ser "REALIZAR REAVALIAÇÃO", "UTILIZAR EM TREINAMENTO" ou "DESCARTAR". |
+|                      | `Segunda avaliação da córnea`  | Registrar a segunda avaliação, realizada exclusivamente por oftalmologistas. O tecido é classificado como excelente, bom, regular, ruim ou inaceitável, e o resultado final é definido como óptico, tectônico, treinamento ou descarte. O motivo do descarte deve ser justificado. |
+|                      | `Liberação de tecido`          | Registrar a data e hora da liberação, o nome do profissional liberador e o tipo de córnea liberada (óptica ou tectônica). |
+|`Transplantação´      | `Registro de agendamento` | Registrar a data e hora do agendamento do transplante e o local que recebeu a córnea. Permitir a inclusão de anexos, como e-mails de comprovação. |
+|                      | `Terceira avaliação de cornea`| Registrar uma nova avaliação, caso o tecido retorne ao banco sem ter sido utilizado. O formulário deve ser semelhante ao da segunda avaliação para registrar a reanálise do tecido. |
 
+### 6. Personas 
 
+As personas identificadas são validadas pelo documento de processos. O enfermeiro e o médico são agentes diretos em múltiplas etapas. O administrador, embora não citado, é uma necessidade funcional para a gestão do sistema.
 
-### 6. Personas (A definir)
-
-| Persona             | Perfil               | Comportamento           | Necessidades                |
+| Persona             | Perfil               | Comportamento           | Necessidades                |
 | ------------------- | -------------------- | ----------------------- | --------------------------- |
-| `Gepeto` | `Enfermeiro` | `Cadastra doador, preenche todos os formulários (menos avaliação 2), visualiza dados de todos os processos` | ` Estar cadastrado` |
-| `Neymar` | `Médico` | `Cadastra doador, preenche todos os formulários, visualiza dados de todos os processos` | ` Estar cadastrado` |
-| `Lula` | `Administrador` | `Cadastra usuários, cadastra doador, preenche todos os formulários, visualiza dados de todos os processos` | `...` |
-
-### 7. Features (A definir)
-
-> ##### Instrução:
->
-> 1. Listar os objetivos como títulos das colunas
-> 2. Listar as personas como títulos das linhas
-> 3. Fazer a seguinte pergunta: o que a persona X precisa no sistema para alcançar o objetivo Y?
-> 4. Repetir o passo 3, e reorganizar as features listadas
-
-| Persona       | `Armazenar dados de uma córnea` | `Calcular e retomar o valor de custo` | `Proporcionar rastreabilidade para cada doador` | `Visualização de dados`|
-| ------------- | -------------- | -------------- | -------------- |----------------|
-| `Gepeto` |     -           |          -      | Registra dados do doador (Triagem demográfica, Triagem física e Dados de Enucleação)             | 
-| `Neymar` |                |                |                | |
-| `Lula` |                |                |                | |
-
-> _Obs: apesar da atividade começar com objetivos e personas, a lista de features geradas não necessariamente faz um mapeamento entre objetivos e personas. Na minha experiencia, o formato tabular ajuda com o brainstorming, mas não vale a pena mantê-lo._ [^2]
-
-[^2]: _"template de inception relampago - features"_: https://docs.google.com/drawings/d/1A3vENXXopKEs6GWvA7FslOLVy2kojpSbeO1Dcq00q0A/edit
+| `André` | `Profissional de Enfermagem / Técnico` | Responsável pela maior parte do processo operacional. Realiza a captação, preenche os formulários de triagem e enucleação. Recebe o globo no banco de olhos, realiza a avaliação inicial do globo e o processamento da córnea. Pode realizar a primeira avaliação da córnea preservada. | `Interface clara e rápida para preenchimento de formulários em sequência.`, `Avisos sobre prazos críticos (ex: 6h ou 12h para enucleação).`, `Facilidade para registrar temperaturas e receber alertas se fora da faixa de 2°C a 8°C.`, `Visualizar o histórico completo de um doador/córnea.` |
+| `Dr. Ricardo` | `Médico Oftalmologista` | Atua como especialista na avaliação do tecido. Realiza a avaliação do globo ocular em lâmpada de fenda, a primeira e, obrigatoriamente, a segunda avaliação da córnea. É responsável pela classificação final que libera o tecido para transplante. | `Interface visual detalhada para inserir as classificações da córnea (escala 0-4) para cada critério.`, `Acesso rápido aos dados do doador e das avaliações anteriores para tomar a decisão final.`, `Campos claros para definir o resultado (óptico, tectônico, descarte) e justificar descartes.` |
+| `Sofia` | `Administradora do Sistema / Pesquisadora` | Gerencia o sistema, cadastra usuários (médicos, enfermeiros) e garante a qualidade dos dados. Tem visão completa de todos os registros para fins de gestão e pesquisa. | `Painel para gerenciar usuários e permissões.`, `Ferramentas para exportar dados anonimizados para pesquisa.`, `Capacidade de visualizar logs de auditoria para rastrear quem registrou cada informação.`, `Gerenciar as opções dos formulários (ex: adicionar novos meios de armazenamento).`|
 
 
+### 7. Referências úteis
 
+- [FunRetrospectives](https://www.funretrospectives.com/)
 
-[^3]: Template Lean Inception Workshop | miro.com: https://miro.com/miroverse/lean-inception-workshop/
-
-| Onda |                                                                          |                                                                          |                                                                          |
-| :--: | :----------------------------------------------------------------------: | :----------------------------------------------------------------------: | :----------------------------------------------------------------------: |
-|  1   | `[feature 1]` (3:construction_worker:/2:dollar:/3:heart:/:green_circle:) | `[feature 2]` (3:construction_worker:/2:dollar:/3:heart:/:green_circle:) | `[feature 3]` (3:construction_worker:/2:dollar:/3:heart:/:green_circle:) |
-|  2   |                                 `<MVP>`                                  | `[feature 4]` (3:construction_worker:/2:dollar:/3:heart:/:green_circle:) |                                `<v1.0.0>`                                |
-|  3   |                                                                          |                                                                          |                                                                          |
-|  4   |                                                                          |                                                                          |                                                                          |
-
-### 9. Referências úteis
-
-- [FunRestrospectives](https://www.funretrospectives.com/)
-
-
-| Data       | Versão | Descrição                                         | Autor        |
+| Data       | Versão | Descrição                                         | Autor        |
 |------------|--------|---------------------------------------------------|--------------|
-| 11/08/2025 | 1.0    | Definição da Agenda, Visão do Produto e Objetivos.                             | Lívia Rosa, Cauê Moraes, Matheus Nantes, Sidney Kenzo, Henrique Militão e Gabriel Benito.|
-| 18/08/2025 | 1.1    | Novo entendimento sobre o software: funcionalidades e utilidade. | @Todos |
-| dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
-| dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
-| dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
+| 11/08/2025 | 1.0    | Definição da Agenda, Visão do Produto e Objetivos.                             | Lívia Rosa, Cauê Moraes, Matheus Nantes, Sidney Kenzo, Henrique Militão e Gabriel Benito.|
+| 18/08/2025 | 1.1    | Complementação dos objetivos, validação de personas e sugestão de features com base no documento de etapas do software. | Cauê Moraes de Almeida |
+| dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
