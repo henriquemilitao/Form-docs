@@ -59,7 +59,7 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 |       Cujo        | `O problema está relacionado ao calculo dos custos da captação, processamento preservação e distribuição de córneas para transplante`     |
 |         O         | `TRANSCORNEA CUSTOS`                        |
 |       É um        | `Software web`                   |
-|        Que        | `Calcula os custos de manutenção de córnea` |
+|        Que        | `Calcula os custos de manutenção de córnea e registra informações sobre os doadores.` |
 | Diferentemente da | `N/A`            |
 |  O nosso produto  | `N/A`                        |
 
@@ -67,18 +67,24 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 
 | É                  | Não é                  |
 | ------------------ | ---------------------- |
-| `Calculadora de custos para córneas` | `Um banco de dados para córneas` |
+| `Calculadora de custos para córneas` | ` Tomador de decisões` |
+| `Banco de dados sobre doadores e córneas` | ` ... ` |
 
 | Faz               | Não faz               |
 | ----------------- | --------------------- |
-| `A partir dos dados de uma córnea o custo é gerado` | `Armazena e gerencia dados individuais de cada córnea` |
+| `Calcula custos de armazenamento/processamento de cada córnea cadastrada ` | `Armazena e gerencia dados individuais de cada córnea` |
+| ` Armazena e gerencia dados individuais de cada córnea ` | `...` |
+| ` Armazena e gerencia dados individuais de cada doador ` | `...` |
 
 ### 5. Objetivos
 
 | Objetivo maior       | Objetivo       | Descrição |
 | -------------------- | -------------- | --------- |
-| `Auxiliar na tomada de decisão de custos` | `Captar dados de uma córnea` |           |
+| `Auxiliar na tomada de decisão de custos` | `Armazenar dados de uma córnea` |           |
 |                      | `Calcular e retomar o valor de custo` |           |
+|                      | `Proporcionar rastreabilidade para cada doador` |           |
+| `Padronização dos dados`|  |           |
+| `Gerar relatórios para tomada de decisão`| `Visualização facilitada` |           |
 
 
 
@@ -86,7 +92,9 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 
 | Persona             | Perfil               | Comportamento           | Necessidades                |
 | ------------------- | -------------------- | ----------------------- | --------------------------- |
-| `[nome da persona]` | `[quem é a persona]` | `[o que a persona faz]` | `[o que a persona precisa]` |
+| `Gepeto` | `Enfermeiro` | `Cadastra doador, preenche todos os formulários (menos avaliação 2), visualiza dados de todos os processos` | ` Estar cadastrado` |
+| `Neymar` | `Médico` | `Cadastra doador, preenche todos os formulários, visualiza dados de todos os processos` | ` Estar cadastrado` |
+| `Lula` | `Administrador` | `Cadastra usuários, cadastra doador, preenche todos os formulários, visualiza dados de todos os processos` | `...` |
 
 ### 7. Features (A definir)
 
@@ -107,36 +115,8 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 
 [^2]: _"template de inception relampago - features"_: https://docs.google.com/drawings/d/1A3vENXXopKEs6GWvA7FslOLVy2kojpSbeO1Dcq00q0A/edit
 
-### 8. Revisão técnica (A definir baseado nos itens anteriores)
 
-> ##### Classificação
->
-> A classificação de uma feature é dada com base no quanto a equipe técnica sabe `o que deve ser feito` _vs._ o quanto ela sabe `como colocar isso em prática`.
->
-> | _O que fazer?_ / _Como fazer?_ |    Baixo     |      Médio      |      Alto       |
-> | :----------------------------: | :----------: | :-------------: | :-------------: |
-> |              Alto              | :red_circle: | :yellow_circle: | :green_circle:  |
-> |             Médio              | :red_circle: |  :red_circle:   | :yellow_circle: |
-> |             Baixo              | :red_circle: |  :red_circle:   |  :red_circle:   |
 
-| Feature       | Esforço :construction_worker: <sub>(1-3)</sub> | Valor :dollar: <sub>(1-3)</sub> | UX :heart: <sub>(1-3)</sub> |  Classificação  |
-| ------------- | :--------------------------------------------: | :-----------------------------: | :-------------------------: | :-------------: |
-| `[feature 1]` |                       3                        |                2                |              3              | :green_circle:  |
-| `[feature 2]` |                                                |                                 |                             | :yellow_circle: |
-| `[feature 3]` |                                                |                                 |                             |  :red_circle:   |
-
-### 9. Feature Mapping (A definir)
-
-> ##### Regras [^3]
->
-> 1. Uma onda pode conter um máximo de 3 features
-> 2. Uma onda não pode ter mais de uma feature :red_circle:
-> 3. Uma onda não pode conter 3 features apenas :yellow_circle: ou :red_circle:
-> 4. O esforço total de uma onda não pode exceder 5 :construction_worker:
-> 5. A soma do valor dos features não pode ser menor que 4 :dollar: e 4 :heart:
-> 6. Se uma feature depende de outro, esse outra feature deve estar em uma onda anterior
->
-> Inserir `<MVP>`, `<incremento>` ou `<v.1.0.0>` para demarcar quando os incrementos serão finalizados
 
 [^3]: Template Lean Inception Workshop | miro.com: https://miro.com/miroverse/lean-inception-workshop/
 
@@ -147,7 +127,7 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 |  3   |                                                                          |                                                                          |                                                                          |
 |  4   |                                                                          |                                                                          |                                                                          |
 
-### 10. Referências úteis
+### 9. Referências úteis
 
 - [FunRestrospectives](https://www.funretrospectives.com/)
 
@@ -155,7 +135,7 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 | Data       | Versão | Descrição                                         | Autor        |
 |------------|--------|---------------------------------------------------|--------------|
 | 11/08/2025 | 1.0    | Definição da Agenda, Visão do Produto e Objetivos.                             | Lívia Rosa, Cauê Moraes, Matheus Nantes, Sidney Kenzo, Henrique Militão e Gabriel Benito.|
-| dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
+| 18/08/2025 | 1.1    | Novo entendimento sobre o software: funcionalidades e utilidade. | @Todos |
 | dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
 | dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
 | dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
