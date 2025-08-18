@@ -66,7 +66,7 @@ Uma persona representa um usuário do sistema, descrevendo não só o seu papel,
 
 | Faz               | Não faz               |
 | ----------------- | --------------------- |
-| `Registra todas as etapas do processo, desde a notificação do óbito até a liberação do tecido` | `Gerencia a logística de transporte da equipe ou do tecido` |
+| `Registra todas as etapas do processo, desde o cadastro do doador até a liberação do tecido para transplante` | `Gerencia a logística de transporte da equipe ou do tecido` |
 | `Armazena e gerencia dados sociodemográficos e clínicos de cada doador` | `Realiza a análise sorológica dos exames` |
 | `Permite a avaliação e classificação dos globos oculares e córneas em múltiplos estágios` | `Agenda cirurgias de transplante` |
 | `Calcula custos de armazenamento/processamento de cada córnea cadastrada` | `Controla o estoque de insumos do banco de olhos` |
