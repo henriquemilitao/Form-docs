@@ -84,7 +84,7 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 |                      | `Calcular e retomar o valor de custo` |           |
 |                      | `Proporcionar rastreabilidade para cada doador` |           |
 | `Padronização dos dados`|  |           |
-| `Gerar relatórios para tomada de decisão`| `Visualização facilitada` |           |
+| `Gerar relatórios para tomada de decisão`| `Visualização facilitada dos dados` |           |
 
 
 
@@ -105,11 +105,11 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 > 3. Fazer a seguinte pergunta: o que a persona X precisa no sistema para alcançar o objetivo Y?
 > 4. Repetir o passo 3, e reorganizar as features listadas
 
-| Persona       | `[objetivo 1]` | `[objetivo 2]` | `[objetivo 3]` |
-| ------------- | -------------- | -------------- | -------------- |
-| `[persona 1]` |                |                |                |
-| `[persona 2]` |                |                |                |
-| `[persona 3]` |                |                |                |
+| Persona       | `Armazenar dados de uma córnea` | `Calcular e retomar o valor de custo` | `Proporcionar rastreabilidade para cada doador` | `Visualização de dados`|
+| ------------- | -------------- | -------------- | -------------- |----------------|
+| `Gepeto` |     -           |          -      | Registra dados do doador (Triagem demográfica, Triagem física e Dados de Enucleação)             | 
+| `Neymar` |                |                |                | |
+| `Lula` |                |                |                | |
 
 > _Obs: apesar da atividade começar com objetivos e personas, a lista de features geradas não necessariamente faz um mapeamento entre objetivos e personas. Na minha experiencia, o formato tabular ajuda com o brainstorming, mas não vale a pena mantê-lo._ [^2]
 
@@ -139,6 +139,3 @@ A partir de um conjunto de features precisamos elaborar um plano de execução. 
 | dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
 | dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
 | dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
-
-
-
