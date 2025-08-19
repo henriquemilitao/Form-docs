@@ -27,7 +27,7 @@ Este documento auxilia os envolvidos no projeto a compreender os aspectos arquit
 
 - Backend – NestJS: O backend será desenvolvido com NestJS, por ser uma tecnologia de alta escalabilidade (ponto destacado pelos proponentes) e modularidade, enquanto ainda oferece suporte para a escolha do banco de dados.
 
-- Padrão Arquitetural – 3-tiers (Frontend): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web.
+- Padrão Arquitetural – 3-tiers (Frontend e Backend): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web; para melhorar o acoplamento, foi decidido separar a arquitetura do front e do back, ambos seguindo o padrão 3-tiers.
 
 - Padrão Arquitetural – Single Page Application (Frontend): O Padrão SPA (Single Page Application) foi escolhido por ser um padrão altamente compatível com o framework React, combinando com a arquitetura 3-tiers nas camadas de apresentação e aplicação.
 
@@ -85,4 +85,5 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | Sidney Kenzo |
+
 
