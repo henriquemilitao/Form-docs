@@ -12,23 +12,25 @@ Este documento registra a metodologia utilizada em workshops de _Inception Relâ
 
 Algumas atividades foram adaptadas utilizando artefatos do Lean Inception padrão retirados [deste template](https://miro.com/miroverse/lean-inception-workshop/).
 
-[^1]: Descrição do autor da Lean Inception Relâmpago: https://www.caroli.org/inception-relampago-template-de-agenda-e-documentos-colaborativos/
+ Descrição do autor da Lean Inception Relâmpago: https://www.caroli.org/inception-relampago-template-de-agenda-e-documentos-colaborativos/
 
 ### 2. Glossário de termos
 
-##### Visão
+|   Termo    | Definição |
+| :---------: | -------------- |
+| Visão | O entendimento da necessidade do produto guiará as atividades da inception. Os conceitos apresentados inicialmente são apenas uma visão, e a ideia será refinada durante a inception. |
+| Personas | Para efetivamente identificar as funcionalidades de um sistema, consideramos importante ter em mente os usuários e seus objetivos. A maneira que normalmente utilizamos para representar estes usuários é através de personas. Uma persona representa um usuário do sistema, descrevendo não só o seu papel, mas também suas necessidades específicas. Isto cria uma representação realística de usuários, auxiliando o time a descrever funcionalidades do ponto de vista de quem interagirá com o produto final. |
+| Córnea | A córnea é uma estrutura transparente localizada na parte anterior do globo ocular, ou seja, na frente do olho. Trata-se de um tecido fino, delicado e transparente que nos permite ou não enxergar com nitidez. |
+| Bancos de Tecido Ocular Humano (BTOH) | Instituições responsáveis pela captação, processamento, preservação e distribuição de córneas para transplante. |
+| Etapas do processo de doação de córneas | Captação, processamento (avaliação microscópica da córnea, a realização de testes microbiológicos), preservação e distribuição para transplante. |
+| Custo do processo de doação de córneas | Somatório de valores (custos relacionados ao tempo de armazenamento, custos de equipamentos e insumos, custos relacionado aos profissionais atuantes) que indica o custo total para cada córnea cadastrada no sistema. |
+| Exame sorológico | Exame laboratorial que detecta a presença de anticorpos no sangue, indicando se uma pessoa já foi exposta a um determinado agente infeccioso, como vírus ou bactérias. |
+| Prontuário eletrônico | Versão digital do tradicional prontuário médico em papel, que armazena informações de saúde de um paciente de forma eletrônica. |
+| Triagem física do doador | Processo de avaliação da condição física, incluindo condições oculares (hematoma, trauma) e sistêmicas (infecções, tatuagens, edemas, etc.). |
+| Triagem sociodemográfica do doador | Processo de coleta e análise de dados sobre as características sociais e demográficas do doador, como: código de rastreio, data e hora do óbito, raça/cor, data de nascimento , sexo, causa e fisiologia da morte, e local do óbito. |
+| Enucleação | Procedimento cirúrgico que envolve a remoção do globo ocular inteiro, incluindo seu conteúdo. |
+| Lâmpada de fenda | Instrumento utilizado para avaliação do meio ocular. |
 
-O entendimento da necessidade do produto guiará as atividades da inception. Os conceitos apresentados inicialmente são apenas uma visão, e a ideia será refinada durante a inception.
-
-##### Objetivos
-
-Cada membro da equipe deve compartilhar o que entende sobre os objetivos do projeto, e isto deve ser discutido para que o time alcance um consenso sobre o que é realmente importante.
-
-##### Personas
-
-Para efetivamente identificar as funcionalidades de um sistema, consideramos importante ter em mente os usuários e seus objetivos. A maneira que normalmente utilizamos para representar estes usuários é através de personas.
-
-Uma persona representa um usuário do sistema, descrevendo não só o seu papel, mas também suas necessidades específicas. Isto cria uma representação realística de usuários, auxiliando o time a descrever funcionalidades do ponto de vista de quem interagirá com o produto final.
 
 
 ### 3. Agenda
@@ -48,20 +50,20 @@ Uma persona representa um usuário do sistema, descrevendo não só o seu papel,
 
 |                   |                                            |
 | :---------------: | ------------------------------------------ |
-|       Para        | `Profissionais de Bancos de Olhos (enfermeiros, médicos e técnicos) e pesquisadores da área de saúde`                          |
-|       Cujo        | `O problema está relacionado à necessidade de registrar de forma estruturada todas as etapas do processo de doação de córneas e calcular os custos associados.` |
+|       Para        | `Profissionais do Bancos de Tecido Ocular Humano (enfermeiros, médicos e técnicos) e pesquisadores da área de saúde`                          |
+|       Cujo        | `O problema está relacionado à necessidade de registrar de forma estruturada todas as etapas do processo de doação de córneas e calcular seus custos.` |
 |         O         | `TRANSCORNEA CUSTOS`                        |
-|       É um        | `Software web`                   |
+|       É um        | `Software web responsivo`                   |
 |        Que        | `Rastreia e gerencia o processo de doação de córneas, desde a captação até a liberação para transplante, e calcula os custos de manutenção.` |
 | Diferentemente da | `Sistemas de registros manuais em papel ou planilhas descentralizadas` |
-|  O nosso produto  | `Oferece um banco de dados centralizado, com formulários padronizados para cada etapa, garantindo a rastreabilidade completa e a integridade dos dados para fins de gestão e pesquisa.` |
+|  O nosso produto  | `Oferece um banco de dados centralizado, com formulários padronizados para cada etapa, garantindo a rastreabilidade completa e a integridade dos dados para fins de gestão, cálculo dos custos envolvidos e pesquisa.` |
 
 #### 4.2. É/Não é, Faz/Não faz
 
 | É                  | Não é                  |
 | ------------------ | ---------------------- |
 | `Uma ferramenta de registro e rastreabilidade de doações de córnea` | `Um sistema de gestão de filas de transplante` |
-| `Uma calculadora de custos para o processo de córneas` | `Um prontuário eletrônico do doador ou receptor` |
+| `Uma ferramenta para calcular os custos envolvidos em todo o processo de doação de córneas` | `Um prontuário eletrônico do doador ou receptor` |
 | `Um banco de dados para pesquisa sobre doadores e córneas` | `Um tomador de decisões clínicas automatizado` |
 
 | Faz               | Não faz               |
@@ -69,13 +71,13 @@ Uma persona representa um usuário do sistema, descrevendo não só o seu papel,
 | `Registra todas as etapas do processo, desde o cadastro do doador até a liberação do tecido para transplante` | `Gerencia a logística de transporte da equipe ou do tecido` |
 | `Armazena e gerencia dados sociodemográficos e clínicos de cada doador` | `Realiza a análise sorológica dos exames` |
 | `Permite a avaliação e classificação dos globos oculares e córneas em múltiplos estágios` | `Agenda cirurgias de transplante` |
-| `Calcula custos de armazenamento/processamento de cada córnea cadastrada` | `Controla o estoque de insumos do banco de olhos` |
+| `Calcula custos de armazenamento/processamento de cada córnea cadastrada` | `Controla o estoque de insumos do Bancos de Tecido Ocular Humano` |
 
 ### 5. Objetivos
 
 | Objetivo maior       | Objetivo       | Descrição |
 | -------------------- | -------------- | --------- |
-| `Registro de doador` | `Registrar triagem sociodemográfica do doador` | Capturar informações obrigatórias como código de rastreio, data e hora do óbito, raça/cor, data de nascimento (com cálculo automático de idade), sexo, causa e fisiologia da morte, e local do óbito. |
+| `Registro de doador` | `Registrar triagem sociodemográfica do doador` | Capturar informações obrigatórias como: código de rastreio, data e hora do óbito, raça/cor, data de nascimento (com cálculo automático de idade), sexo, causa e fisiologia da morte, e local do óbito. |
 |                      | `Registrar Triagem física do doador` | Registrar de forma não obrigatória a avaliação física do doador, incluindo condições oculares (hematoma, trauma) e sistêmicas (infecções, tatuagens, edemas, etc.). |
 |                      | `Registrar Dados de enucleação.` | Documentar a equipe que realizou a entrevista (OPO, CIHDOT, Banco de Olhos), data, hora e local da enucleação, se a retirada foi unilateral ou bilateral, e o local da coleta de sangue. Inclui o rastreio obrigatório das temperaturas da caixa térmica na saída, no local e no retorno ao banco. |
 | `Recepção em banco de olhos`| `Recepção e conferencia` | Executar a conferência obrigatória dos rótulos, da integridade do frasco e registrar a data e hora de chegada do globo ocular no banco. |
@@ -106,4 +108,4 @@ As personas identificadas são validadas pelo documento de processos. O enfermei
 |------------|--------|---------------------------------------------------|--------------|
 | 11/08/2025 | 1.0    | Definição da Agenda, Visão do Produto e Objetivos.                             | Lívia Rosa, Cauê Moraes, Matheus Nantes, Sidney Kenzo, Henrique Militão e Gabriel Benito.|
 | 18/08/2025 | 1.1    | Complementação dos objetivos, validação de personas e sugestão de features com base no documento de etapas do software. | Cauê Moraes de Almeida |
-| dd/mm/aaaa | x.x    | [Descrição da versão]                             | [Autor(es)]  |
+| 19/08/2025 | 1.2    | Adição do glossário de termos e correções pontuais sem adição de conteúdo                             | Gabriel Benito  |
