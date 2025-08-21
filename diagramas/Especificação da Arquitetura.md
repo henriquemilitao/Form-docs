@@ -27,9 +27,13 @@ Este documento auxilia os envolvidos no projeto a compreender os aspectos arquit
 
 - Backend – NestJS: O backend será desenvolvido com NestJS, por ser uma tecnologia de alta escalabilidade (ponto destacado pelos proponentes) e modularidade, enquanto ainda oferece suporte para a escolha do banco de dados.
 
-- Padrão Arquitetural – 3-tiers (Frontend e Backend): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web; para melhorar o acoplamento, foi decidido separar a arquitetura do front e do back, ambos seguindo o padrão 3-tiers.
+- Padrão Arquitetural – 3-tiers (Frontend e Backend): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web; para melhorar o acoplamento, foi decidido separar a arquitetura do front e do back, seguindo o padrão 3-tiers.
 
 - Padrão Arquitetural – Single Page Application (Frontend): O Padrão SPA (Single Page Application) foi escolhido por ser um padrão altamente compatível com o framework React, combinando com a arquitetura 3-tiers nas camadas de apresentação e aplicação.
+
+- Padrão Arquitetural – (M)VP (Frontend): O padrão MVP (Model-View-Presenter) foi escolhido devido à afinidade tecnológica da equipe e à sua boa adequação ao front-end da aplicação. Entretanto, em razão da separação entre front-end e back-end, o componente Model não será explorado, pois não haverá processamento lógico dos dados, apenas o envio de requisições ao back-end da aplicação.
+
+- Padrão Arquitetural – M(V)C (Backend): O padrão MVC (Model-View-Controller) foi adotado no back-end por sua ampla utilização e por facilitar a separação de responsabilidades. O componente View não será explorado, uma vez que o sistema não possui interface gráfica no servidor, limitando-se a fornecer respostas em formato de dados para o front-end.
 
 ### 3. Representação arquitetural
 
@@ -85,5 +89,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | Sidney Kenzo |
+| 1.1 | 21/08/2025 | Correção importante + adição dos padrões MVP e MVC | Sidney Kenzo |
+
 
 
