@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [ADR-02] Arquitetura do Frontend
+## [ADR-04] Arquitetura do Frontend
 
 </div>
 
@@ -32,7 +32,7 @@ A arquitetura do frontend deve ser projetada para ser o **"View"** da nossa arqu
 
 ### Decisão
 
-A equipe decidiu adotar uma arquitetura de componentes **híbrida e pragmática**, com o padrão **View/Presenter** como a abordagem preferencial para componentes **complexos**.
+A equipe decidiu adotar uma arquitetura de componentes **híbrida e pragmática**, com o padrão arquitetural **View/Presenter** como a abordagem preferencial para componentes **complexos**.
 
 Essa decisão foi tomada para equilibrar a simplicidade de desenvolvimento com a necessidade de escalabilidade e manutenibilidade. A abordagem híbrida nos permite aplicar o padrão View/Presenter onde ele realmente agrega valor, como em componentes que interagem com a API ou que gerenciam estados complexos. Para componentes mais simples, como botões ou elementos puramente de UI, a arquitetura monolítica é mais eficiente e menos complexa.
 
@@ -66,4 +66,4 @@ O View/Presenter se alinha diretamente com o nosso backend NestJS (que atua como
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
-| 1.0 | 25/08/2025 | Proposta de arquitetura de frontend com React | - Matheus Nantes |
+| 1.0 | 25/08/2025 | Proposta de arquitetura de frontend com React | Matheus Nantes |
