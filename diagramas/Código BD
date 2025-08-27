@@ -1,0 +1,106 @@
+
+Enum funcao {
+  admin
+  coordenador
+  entrevistador
+  tecnico
+}
+
+Table Usuario {
+  id integer [pk, increment] 
+  nome varchar(150) 
+  funcao funcao 
+  numero_registro_conselho varchar(50) 
+  data_nascimento date 
+  cpf varchar(14) 
+  cidade varchar(100) 
+  estado char(2)
+  email varchar(150) 
+  password varchar(255) 
+  created_at timestamp
+  updated_at timestamp
+}
+
+Enum sexo {
+  feminino
+  masculino
+  nao_informado
+}
+
+Table Doador {
+  id integer [pk, increment]
+  nome varchar
+  codigo_identificacao varchar [unique]
+  cpf varchar [unique]
+  data_nascimento date
+  sexo sexo
+}
+
+Table Cornea{
+  id integer [pk, increment]
+  doador_id integer [ref: > Doador.id] 
+}
+
+Table Questionario{
+  id integer [pk, increment]
+  nome varchar
+  estagioId integer [ref: > Estagio.id] 
+  tipo tipoQuestionario
+}
+
+Table Estagio{
+  id integer [pk, increment]
+  nome varchar
+  ordem integer [unique] 
+}
+
+Table Resposta {
+  id integer [pk, increment] 
+  cornea_id integer [ref: > Cornea.id] 
+  doador_id integer [ref: > Doador.id] 
+  questionario_id integer [ref: > Questionario.id] 
+  pergunta_id integer [ref: > Pergunta.id] 
+  usuario_id integer [ref: > Usuario.id] 
+  valor varchar
+  tipoResposta tipoResposta
+  created_at datetime
+  updated_at datetime
+}
+
+Table Pergunta{
+  id integer [pk, increment]
+  questionario_id integer [ref: > Questionario.id] 
+  indicador_id integer [ref: > Indicador.id] 
+  proxima_pergunta_id integer [ref: > Pergunta.id] 
+  condicao_proxima_pergunta varchar
+  obrigatoriedade boolen
+  titulo varchar
+  corpo varchar
+  tipoResposta tipoResposta
+  opcoes varchar
+}
+
+
+Table Indicador {
+  id integer [pk, increment]
+  resposta_id integer [ref: > Resposta.id] 
+  nome varchar                
+  descricao text              
+  valor double
+  vigencia_inicio date        
+  vigencia_fim date           
+}
+
+Enum tipoResposta {
+  data
+  hora
+  texto
+  inteiro
+  decimal
+  booleano
+}
+
+Enum tipoQuestionario{
+  cornea
+  doador
+}
