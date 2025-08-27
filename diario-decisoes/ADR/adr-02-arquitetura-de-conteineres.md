@@ -31,9 +31,9 @@ O projeto precisa de uma infraestrutura que garanta a consistência do ambiente 
 
 ### Decisão
 
-A equipe decidiu utilizar o **Docker** para a contêinerização, com um contêiner separado para o frontend, backend e banco de dados. O banco de dados escolhido é o **MySQL**.
+A equipe decidiu utilizar o **Docker** para a contêinerização, com um contêiner separado para o frontend, backend e banco de dados. O banco de dados escolhido é o **PostgreSQL**.
 
-Essa decisão foi tomada para garantir a **portabilidade** e a **consistência** do ambiente em todas as etapas de desenvolvimento. A separação em contêineres independentes (front, back, banco) permite que cada serviço seja escalado de forma isolada, atendendo aos requisitos de um sistema com (100) entidades e um fluxo de dados síncrono. O MySQL foi escolhido por sua simplicidade, rapidez, integridade de dados e vasta comunidade de suporte.
+Essa decisão foi tomada para garantir a **portabilidade** e a **consistência** do ambiente em todas as etapas de desenvolvimento. A separação em contêineres independentes (front, back, banco) permite que cada serviço seja escalado de forma isolada, atendendo aos requisitos de um sistema com (100) entidades e um fluxo de dados síncrono. O PostgreSQL foi escolhido por sua rapidez, integridade de dados, vasta comunidade de suporte e alta compatibilidade com o formato Json, necessário para formatação de alguns dados.
 
 **Data:** 14/08/2025
 
@@ -43,7 +43,7 @@ Essa decisão foi tomada para garantir a **portabilidade** e a **consistência**
 
 * **Portabilidade:** O Docker garante que a aplicação funcionará em qualquer ambiente, eliminando problemas de configuração.
 * **Escalabilidade:** A arquitetura baseada em 3-tiers separados permite a escalabilidade de cada parte da aplicação de forma independente.
-* **Consistência:** O uso do MySQL garante a integridade e a confiabilidade dos dados, o que é crucial para as transações do sistema.
+* **Consistência:** O uso do PostgreSQL garante a integridade e a confiabilidade dos dados, o que é crucial para as transações do sistema.
 
 #### Malefícios
 
@@ -56,7 +56,7 @@ Essa decisão foi tomada para garantir a **portabilidade** e a **consistência**
 ### Referências
 
 * [Docker Documentation](https://docs.docker.com/)
-* [MySQL Documentation](https://dev.mysql.com/doc/)
+* [PostgreSQL Documentation](https://www.postgresql.org/docs/current/)
 
 ### Revisões
 
@@ -64,3 +64,4 @@ Essa decisão foi tomada para garantir a **portabilidade** e a **consistência**
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | Matheus Nantes |
 | 1.1 | 14/08/2025 | Decisões críticas sobre arquitetura | Sidney Kenzo |
+| 1.2 | 27/08/2025 | Mudança de arquitetura em relação ao banco de dados | Sidney Kenzo |
