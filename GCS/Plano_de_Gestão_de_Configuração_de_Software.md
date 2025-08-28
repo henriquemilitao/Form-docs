@@ -5,12 +5,6 @@
 **Plano de Gestão de Configuração de Software**  
 *Transcornea Custos*
 
-**Histórico de Alterações do Documento**
-
-| Data | Autor | Descrição de Versão | Versão | 
- | :--- | :--- | :--- | :--- | 
-| 27/08/2025 | Matheus Nantes | Versão inicial do documento de Gestão de Configuração para o projeto Transcornea Custos. | 1.0.0 | 
-
 ---
 
 ### **1. Introdução**
@@ -171,3 +165,12 @@ A comunicação entre os membros da equipe do projeto "Transcornea Custos" será
 * **Discord**: Canal principal de comunicação e reuniões entre os membros da equipe.
 
 * **Whatsapp**: Canal para mensagens urgentes e rápidas.
+
+---
+
+### **Histórico de Alterações do Documento**
+
+| Data | Autor | Descrição de Versão | Versão | 
+ | :--- | :--- | :--- | :--- | 
+| 27/08/2025 | Matheus Nantes | Versão inicial do documento de Gestão de Configuração para o projeto Transcornea Custos. | 1.0.0 | 
+
