@@ -174,3 +174,11 @@ A comunicação entre os membros da equipe do projeto "Transcornea Custos" será
  | :--- | :--- | :--- | :--- | 
 | 27/08/2025 | Matheus Nantes | Versão inicial do documento de Gestão de Configuração para o projeto Transcornea Custos. | 1.0.0 | 
 
+---
+
+### Revisões
+
+| Versão | Data | Descrição | Responsável |
+| :---- | :---- | :---- | :---- |
+| 1.0 | 14/08/2025 | Versão inicial | Sidney Kenzo |
+
