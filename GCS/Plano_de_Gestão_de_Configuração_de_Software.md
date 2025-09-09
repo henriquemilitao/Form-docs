@@ -5,12 +5,6 @@
 **Plano de Gestão de Configuração de Software**  
 *Transcornea Custos*
 
-**Histórico de Alterações do Documento**
-
-| Data | Autor | Descrição de Versão | Versão | 
- | :--- | :--- | :--- | :--- | 
-| 27/08/2025 | Matheus Nantes | Versão inicial do documento de Gestão de Configuração para o projeto Transcornea Custos. | 1.0.0 | 
-
 ---
 
 ### **1. Introdução**
@@ -146,7 +140,7 @@ Para os commits de `merge` resultantes de um `Pull Request`, o padrão deve ser:
 
 5. **Revisão e Testes**: O PR deve ser revisado por pelo menos **2 membros da equipe**, com a **aprovação obrigatória de um tester**.
 
-6. **Merge**: Após a aprovação, o autor da PR deve realizar o `merge` usando a opção **Squash and Merge**.
+6. **Merge**: Após a aprovação, somente o **AUTOR** da PR deve realizar o `merge`.
 
 ### **4. Procedimentos de Backup e Recuperação**
 
@@ -171,3 +165,19 @@ A comunicação entre os membros da equipe do projeto "Transcornea Custos" será
 * **Discord**: Canal principal de comunicação e reuniões entre os membros da equipe.
 
 * **Whatsapp**: Canal para mensagens urgentes e rápidas.
+
+---
+
+### **Histórico de Alterações do Documento**
+
+| Data | Autor | Descrição de Versão | Versão | 
+ | :--- | :--- | :--- | :--- | 
+| 27/08/2025 | Matheus Nantes | Versão inicial do documento de Gestão de Configuração para o projeto Transcornea Custos. | 1.0.0 | 
+
+---
+
+### Revisões
+
+| Versão | Data | Descrição | Responsável |
+| :---- | :---- | :---- | :---- |
+| 1.0 | 28/08/2025 | Versão inicial | Sidney Kenzo |
