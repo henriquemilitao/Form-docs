@@ -1,5 +1,5 @@
 <div align="center">
-<img src="../.assets/cabecalho_docs.png" alt="UFMS Header">
+<img src="../../.assets/cabecalho_docs.png" alt="UFMS Header">
 </div>
 
 **Plano de Gestão de Configuração de Software**  
