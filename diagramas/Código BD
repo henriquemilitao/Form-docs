@@ -1,106 +1,117 @@
+// title
+title Cornea Transplant Data Collection System
 
-Enum funcao {
-  admin
-  coordenador
-  entrevistador
-  tecnico
+// tables
+Usuario [icon: user, color: yellow] {
+  id uuid pk
+  nomeCompleto string
+  email string unique
+  funcao enum('ADMINISTRADOR', 'MEDICO', 'ENFERMEIRO')
+  registroConselho string
+  registroRqe string null
+  dataNascimento date
+  cpf varchar(11) unique
+  cidade string
+  estado string
+  senha string null
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Table Usuario {
-  id integer [pk, increment] 
-  nome varchar(150) 
-  funcao funcao 
-  numero_registro_conselho varchar(50) 
-  data_nascimento date 
-  cpf varchar(14) 
-  cidade varchar(100) 
-  estado char(2)
-  email varchar(150) 
-  password varchar(255) 
-  created_at timestamp
-  updated_at timestamp
+Doador [icon: heart, color: red] {
+  id uuid pk
+  codigoIdentificacao string unique
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Enum sexo {
-  feminino
-  masculino
-  nao_informado
+Cornea [icon: eye, color: blue] {
+  id uuid pk
+  doadorId uuid
+  lado enum('ESQUERDO', 'DIREITO')
+  status enum('EM_ANALISE', 'INDEFERIDA', 'APROVADA', 'TRANSPLANTADA') default("EM_ANALISE")
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Table Doador {
-  id integer [pk, increment]
-  nome varchar
-  codigo_identificacao varchar [unique]
-  cpf varchar [unique]
-  data_nascimento date
-  sexo sexo
+Formulario [icon: file-text, color: green] {
+  id uuid pk
+  nome string
+  descricao string null
+  ordem int
+  tipo enum('DOADOR', 'CORNEA')
+  status enum('ATIVO', 'INATIVO')
+  estagioId uuid null
+  opcional boolean default(false)
+  createdAt timestamp
+  updatedAt timestamp
+  // unique(estagioId, ordem)
 }
 
-Table Cornea{
-  id integer [pk, increment]
-  doador_id integer [ref: > Doador.id] 
+Estagio [icon: flag, color: orange] {
+  id uuid pk
+  nome string
+  ordem int unique
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Table Questionario{
-  id integer [pk, increment]
-  nome varchar
-  estagioId integer [ref: > Estagio.id] 
-  tipo tipoQuestionario
+Pergunta [icon: help-circle, color: purple] {
+  id uuid pk
+  formularioId uuid
+  indicadorId uuid null
+  proximaPerguntaId uuid null
+  condicaoProximaPergunta string null
+  obrigatoriedade boolean
+  ordem int
+  titulo string
+  corpo string
+  tipoResposta enum('DATA', 'HORA', 'TEXTO', 'INTEIRO', 'DECIMAL', 'BOOLEANO', 'COORDENADA', 'SELETOR_UNICO', 'SELETOR_MULTIPLO')
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Table Estagio{
-  id integer [pk, increment]
-  nome varchar
-  ordem integer [unique] 
+Resposta [icon: edit-3, color: teal] {
+  id uuid pk
+  corneaId uuid null
+  doadorId uuid
+  formularioId uuid
+  perguntaId uuid
+  usuarioId uuid
+  valor string
+  dataResposta timestamp
+  tipoResposta enum('DATA', 'HORA', 'TEXTO', 'INTEIRO', 'DECIMAL', 'BOOLEANO', 'COORDENADA', 'SELETOR_UNICO', 'SELETOR_MULTIPLO')
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Table Resposta {
-  id integer [pk, increment] 
-  cornea_id integer [ref: > Cornea.id] 
-  doador_id integer [ref: > Doador.id] 
-  questionario_id integer [ref: > Questionario.id] 
-  pergunta_id integer [ref: > Pergunta.id] 
-  usuario_id integer [ref: > Usuario.id] 
-  valor varchar
-  tipoResposta tipoResposta
-  created_at datetime
-  updated_at datetime
+Indicador [icon: trending-up, color: pink] {
+  id uuid pk
+  peso int
+  nome string
+  descricao string
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Table Pergunta{
-  id integer [pk, increment]
-  questionario_id integer [ref: > Questionario.id] 
-  indicador_id integer [ref: > Indicador.id] 
-  proxima_pergunta_id integer [ref: > Pergunta.id] 
-  condicao_proxima_pergunta varchar
-  obrigatoriedade boolen
-  titulo varchar
-  corpo varchar
-  tipoResposta tipoResposta
-  opcoes varchar
+Opcao [icon: list, color: lightblue] {
+  id uuid pk
+  valor string
+  tipoValor enum('DATA', 'HORA', 'TEXTO', 'INTEIRO', 'DECIMAL', 'BOOLEANO', 'COORDENADA', 'SELETOR_UNICO', 'SELETOR_MULTIPLO')
+  perguntaId uuid null
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-
-Table Indicador {
-  id integer [pk, increment]
-  resposta_id integer [ref: > Resposta.id] 
-  nome varchar                
-  descricao text              
-  valor double
-  vigencia_inicio date        
-  vigencia_fim date           
-}
-
-Enum tipoResposta {
-  data
-  hora
-  texto
-  inteiro
-  decimal
-  booleano
-}
-
-Enum tipoQuestionario{
-  cornea
-  doador
-}
+// relationships
+Cornea.doadorId > Doador.id
+Formulario.estagioId > Estagio.id
+Pergunta.formularioId > Formulario.id
+Pergunta.indicadorId > Indicador.id
+Pergunta.proximaPerguntaId - Pergunta.id
+Resposta.corneaId > Cornea.id
+Resposta.doadorId > Doador.id
+Resposta.formularioId > Formulario.id
+Resposta.perguntaId > Pergunta.id
+Resposta.usuarioId > Usuario.id
+Opcao.perguntaId > Pergunta.id
