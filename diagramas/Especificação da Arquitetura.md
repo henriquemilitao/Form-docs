@@ -63,7 +63,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 ### Diagrama sisdigital-front-web:
 
 <p align="center">
-  <img alt="Diagrama de Componentes" src="/diagramas/c4/componente-front.jpg" width="450" height="560" />
+  <img alt="Diagrama de Componentes" src="/diagramas/c4/componente-front.jpg" width="450" height="850" />
 </p>
 
 
@@ -72,7 +72,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 ### Diagrama DER:
 
 <p align="center">
-  <img alt="Diagrama de Contexto" src="/diagramas/banco de dados/Diagrama BD.png" width="1200" />
+  <img alt="Diagrama de Contexto" src="/diagramas/banco de dados/Diagrama BD.png" width="2087" height="1075" />
 </p>
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
