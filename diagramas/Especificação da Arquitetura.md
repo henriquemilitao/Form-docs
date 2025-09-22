@@ -72,15 +72,8 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 ### Diagrama DER:
 
 <p align="center">
-  <img alt="Diagrama de Contexto" src="/diagramas/banco-de-dados/der-sisdigital.jpg" width="800" />
+  <img alt="Diagrama de Contexto" src="/diagramas/banco de dados/Diagrama BD.png" width="800" />
 </p>
-
-
-#### 3.5. Diagramas suplementares – Diagrama de Implantação
-
-<p align="center">
-  <img alt="Diagrama de Implantação" src="/diagramas/c4/implantacao.jpg" width="800" />
-</p><div align="center">
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
@@ -90,6 +83,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | Sidney Kenzo |
 | 1.1 | 21/08/2025 | Correção importante + adição dos padrões MVP e MVC | Sidney Kenzo |
+| 1.2 | 22/09/2025 | Adição das imagens | Sidney Kenzo |
 
 
 
