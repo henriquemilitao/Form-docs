@@ -42,7 +42,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 #### 3.1. Nível 1 – Diagrama de Contexto
 
 <p align="center">
-  <img alt="Diagrama de Contexto" src="/diagramas/c4/contexto.jpg" width="450" height="560" />
+  <img alt="Diagrama de Contexto" src="/diagramas/c4/contexto.jpg" width="800" />
 </p>
 
 
@@ -63,7 +63,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 ### Diagrama sisdigital-front-web:
 
 <p align="center">
-  <img alt="Diagrama de Componentes" src="/diagramas/c4/componente-front.jpg" width="450" height="850" />
+  <img alt="Diagrama de Componentes" src="/diagramas/c4/componente-front.jpg" width="800" />
 </p>
 
 
