@@ -22,7 +22,7 @@ Os artefatos estão organizados nos seguintes diretórios:
     * [Diário de Decisões](./diario-decisoes/) - Registros de Decisões de Arquitetura (ADRs/DCRs) tomadas ao longo do projeto.
 
 * **Ambiente e Configuração**
-  * [Gerência de Configuração de Software (GCS)](./GCS/) - Plano relacionado à configuração do ambiente e versionamento.
+  * [Gerência de Configuração de Software (GCS)](./gcs/) - Plano relacionado à configuração do ambiente e versionamento.
 
 * **Documentação e Artefatos**
-    * [Artefatos](./artefatos/) - Contém os principais documentos do projeto, como a Especificação de Requisitos e o Plano de Projeto.
+    * [Artefatos](./documentos/) - Contém os principais documentos do projeto, como a Especificação de Requisitos e o Plano de Projeto.
