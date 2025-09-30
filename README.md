@@ -14,9 +14,6 @@ Aqui você encontrará desde a concepção inicial do projeto até os diagramas 
 
 Os artefatos estão organizados nos seguintes diretórios:
 
-* **Concepção do Projeto**
-    * [Lean Inception](./lean-inception/) - Artefatos gerados durante o workshop de Lean Inception para definição do MVP.
-
 * **Arquitetura e Decisões**
     * [Diagramas](./diagramas/) - Diagramas de arquitetura, C4 Model, e outros modelos visuais do sistema.
     * [Diário de Decisões](./diario-decisoes/) - Registros de Decisões de Arquitetura (ADRs/DCRs) tomadas ao longo do projeto.
