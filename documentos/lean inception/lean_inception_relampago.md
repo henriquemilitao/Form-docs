@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
+<img alt="Cabeçalho UFMS" src="../../.assets/cabecalho_docs.png" />
 
 ## Lean Inception Relâmpago
 

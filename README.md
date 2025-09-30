@@ -25,4 +25,4 @@ Os artefatos estão organizados nos seguintes diretórios:
   * [Gerência de Configuração de Software (GCS)](./gcs/) - Plano relacionado à configuração do ambiente e versionamento.
 
 * **Documentação e Artefatos**
-    * [Artefatos](./documentos/) - Contém os principais documentos do projeto, como a Especificação de Requisitos e o Plano de Projeto.
+    * [Documentos](./documentos/) - Contém os principais documentos do projeto, como a Especificação de Requisitos e o Plano de Projeto.
