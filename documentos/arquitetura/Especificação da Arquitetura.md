@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Cabeçalho UFMS" src="../../.assets/cabecalho_docs.png" />
+<img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
 ## Especificação de Arquitetura de Software
 
@@ -21,19 +21,19 @@ Este documento auxilia os envolvidos no projeto a compreender os aspectos arquit
 
 #### 2.1. Restrições do sistema
 
-- Banco de Dados – MySQL: O banco de dados utilizado será o MySQL. A decisão foi baseada pela sua facilidade de desenvolvimento e implementação, também se destaca a rapidez das operações.
+- Banco de Dados – PostgreSQL: O banco de dados utilizado será o PostgreSQL. A decisão foi baseada pela sua facilidade de desenvolvimento e implementação, também se destaca a rapidez das operações.
 
 - Frontend – React (com TypeScript): O frontend será desenvolvido utilizando o React, por ser uma tecnologia que trabalha em componentes, esse framework nos possibilita criar interfaces intuitivas, ideal para os diferentes tipos de usuários. Essa escolha também permite maior compatibilidade entre as tecnologias já utilizadas, facilitando a manutenção do sistema.
 
 - Backend – NestJS: O backend será desenvolvido com NestJS, por ser uma tecnologia de alta escalabilidade (ponto destacado pelos proponentes) e modularidade, enquanto ainda oferece suporte para a escolha do banco de dados.
 
-- Padrão Arquitetural – 3-tiers (Frontend e Backend): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web; para melhorar o acoplamento, foi decidido separar a arquitetura do front e do back, seguindo o padrão 3-tiers.
+- Padrão Arquitetural – 3-tiers (Frontend, Backend e Banco de dados): O padrão 3-tiers é uma decisão arquitetural desencadeada pela natureza corporativa do ambiente de execução e ser facilmente aplicável para uma aplicação web; para melhorar o acoplamento, foi decidido separar a arquitetura do front e do back, seguindo o padrão 3-tiers.
 
 - Padrão Arquitetural – Single Page Application (Frontend): O Padrão SPA (Single Page Application) foi escolhido por ser um padrão altamente compatível com o framework React, combinando com a arquitetura 3-tiers nas camadas de apresentação e aplicação.
 
-- Padrão Arquitetural – (M)VP (Frontend): O padrão MVP (Model-View-Presenter) foi escolhido devido à afinidade tecnológica da equipe e à sua boa adequação ao front-end da aplicação. Entretanto, em razão da separação entre front-end e back-end, o componente Model não será explorado, pois não haverá processamento lógico dos dados, apenas o envio de requisições ao back-end da aplicação.
+- Padrão Arquitetural - ViewContainer (Frontend): A separação de cada elementeo do frontend em 2 camadas, uma de requisição de dados e tratamento lógico e outra camada de renderização da interface se mostrou extremamente benéfica para a separação das responsabilidades do sistema e facilitar o processo de desenvolvimento e manutenção, tornando o código mais legível e modular.
 
-- Padrão Arquitetural – M(V)C (Backend): O padrão MVC (Model-View-Controller) foi adotado no back-end por sua ampla utilização e por facilitar a separação de responsabilidades. O componente View não será explorado, uma vez que o sistema não possui interface gráfica no servidor, limitando-se a fornecer respostas em formato de dados para o front-end.
+- Padrão Arquitetural - Controller-Service-Repository (Backend): O padrão CSR (Controller-Service-Repository) consiste em separar o código em 3 categorias, expor a funcionalidade para os consumidores (Controller), regras de negócio (Service), armazenar e buscar dados do banco (Repository); a escolha desse padrão foi motivada pelo elevado número de funcionalidades e entidades. Dessa forma, cada entidade mantém seus próprios endpoints e regras de negócio de forma independente.
 
 ### 3. Representação arquitetural
 
@@ -75,7 +75,6 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
   <img alt="Diagrama de Contexto" src="../../diagramas/banco de dados/Diagrama BD.png" width="2087" height="1075" />
 </p>
 
-
 ### Revisões
 
 | Versão | Data | Descrição | Responsável |
@@ -83,6 +82,4 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 | 1.0 | 14/08/2025 | Versão inicial | Sidney Kenzo |
 | 1.1 | 21/08/2025 | Correção importante + adição dos padrões MVP e MVC | Sidney Kenzo |
 | 1.2 | 22/09/2025 | Adição das imagens | Sidney Kenzo |
-
-
-
+| 1.3 | 01/10/2025 | Alteração sobre os padrões arquiteturais | Sidney Kenzo |

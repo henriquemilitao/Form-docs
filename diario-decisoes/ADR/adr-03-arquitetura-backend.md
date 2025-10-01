@@ -24,52 +24,48 @@ A arquitetura do backend deve ser projetada para receber chamadas do frontend e 
 * **Arquitetura Monolítica de Serviços:** Toda a lógica de negócio, controle de requisições e acesso a dados está centralizada em um único projeto ou serviço.
     * Prós: Simples de implementar, mais rápido para iniciar projetos pequenos e facilita o deploy inicial.
     * Contras: Dificulta a escalabilidade, pode gerar forte acoplamento entre módulos e torna a manutenção complexa conforme o sistema cresce.
-* **Arquitetura MVC (Model–View–Controller)**: O backend é organizado em três camadas principais, que separam responsabilidades de forma clara.
-    * Prós: Amplamente utilizado e bem documentado, facilita a organização do código, separação de responsabilidades e manutenção.
-    * Contras: Projetos complexos tendem a exigir complementos para manter a clareza da arquitetura. Como também, a má estruturação dos arquivos pode piorar a legibilidade e manutenção do código.
+* **Arquitetura Controller-Service-Repository (CSR):** Arquitetura Controller–Service–Repository (CSR): O código é organizado em três camadas principais: Controllers para receber e expor requisições, Services para centralizar a lógica de negócio e Repositories para lidar com o acesso e persistência dos dados.
+    * Prós: Facilita a separação de responsabilidades, melhora a legibilidade e manutenção do código e permite maior escalabilidade.
+    * Contras: Requer mais estrutura inicial, pode adicionar sobrecarga em projetos muito simples e exige disciplina na separação das camadas.
 
 ### Decisão
 
-A equipe optou pela adoção da arquitetura MVC (Model–View–Controller), com adaptações específicas ao contexto do sistema. Como a aplicação é dividida em dois subsistemas — frontend e backend —, a camada View não será implementada no backend, uma vez que sua função será desempenhada integralmente pelo frontend.
+Foi decidido que adotaremos a arquitura Controller–Service–Repository, o padrão CSR organiza o código em três camadas bem definidas:
 
-Essa decisão visa aumentar a independência entre os sistemas, favorecendo a escalabilidade futura, além de facilitar a utilização de frameworks e bibliotecas compatíveis com a stack de desenvolvimento escolhida.
+Controller: responsável por expor a funcionalidade da aplicação através de endpoints e receber as requisições dos consumidores;
 
-No backend, a arquitetura é estruturada da seguinte forma:
+Service: concentra as regras de negócio, garantindo que a lógica da aplicação fique desacoplada da interface e da persistência de dados;
 
-Model: responsável pelo acesso e manipulação dos dados, incluindo persistência e regras relacionadas às entidades.
+Repository: encapsula o acesso ao banco de dados, cuidando das operações de busca, inserção e atualização.
 
-Controller: responsável por intermediar a comunicação com o frontend, processando requisições e retornando respostas por meio de APIs.
+A escolha por esse padrão foi motivada pelo alto número de funcionalidades e entidades do sistema, o que exige uma estrutura clara e bem organizada. Com ele, cada entidade mantém seus próprios endpoints, serviços e repositórios de forma independente, reduzindo o acoplamento e facilitando a manutenção. Além disso, a separação das responsabilidades traz benefícios como testabilidade, escalabilidade e reutilização de código, fatores importantes para garantir a qualidade da aplicação.
 
-View: substituída pelo sistema frontend, que atua como camada de apresentação da aplicação.
-
-Dessa forma, o padrão M(V)C mantém-se coerente com a divisão proposta entre frontend e backend, garantindo clareza na separação de responsabilidades e melhor organização do sistema.
-
-**Data:** 25/08/2025
+**Data:** 01/10/2025
 
 ### Consequências
 
 #### Benefícios
 
-* **Escalabilidade e Manutenção:** A separação entre Model e Controller facilita a evolução do sistema, permitindo a ampliação de regras de negócio e a adaptação do acesso a dados sem impactar diretamente na comunicação com o frontend.
+* **Escalabilidade e Manutenção:** A divisão em Controller, Service e Repository torna a aplicação mais modular. Isso permite evoluir regras de negócio ou trocar a camada de persistência sem impacto direto na comunicação com o frontend.
 
-* **Clareza de Responsabilidades:** O Controller centraliza o fluxo de requisições e respostas, enquanto o Model foca no gerenciamento e persistência dos dados, promovendo um código mais organizado e de fácil manutenção.
+* **Clareza de Responsabilidades:** Cada camada possui um papel bem definido: o Controller lida com as requisições e respostas, o Service concentra a lógica de negócio e o Repository gerencia o acesso ao banco de dados. Essa separação favorece um código mais compreensível, reutilizável e de fácil manutenção.
 
 #### Malefícios
 
-* **Acoplamento Potencial:** Caso mal aplicado, pode haver excesso de lógica nos Controllers, resultando em código difícil de testar e manter. Esse risco será mitigado pela definição de convenções de desenvolvimento e revisões de código.
+* **Complexidade:** A estrutura em três camadas pode parecer excessiva, já que aumenta a quantidade de arquivos e exige que cada entidade tenha sua própria implementação de cada camada.
 
 #### Riscos
 
-* **Evolução Arquitetural:** A adoção inicial do MVC pode demandar ajustes futuros para arquiteturas mais sofisticadas (como Clean Architecture ou Hexagonal), caso o sistema cresça em complexidade.
+* **Sobrecarga de Camadas:** Caso mal aplicado, pode ocorrer duplicidade de lógica entre Service e Repository, ou acúmulo de responsabilidades no Controller. Esse risco será reduzido e controlado pela adoção de boas práticas, acordos entre os desenvolvedores e revisões de código.
 
 ### Referências
 
-* [Model-View-Controller Pattern](https://martinfowler.com/eaaDev/uiArchs.html#ModelViewController)
-* [MVC](https://pt.wikipedia.org/wiki/MVC)
+* [Controller-Service-Repository](https://tom-collings.medium.com/controller-service-repository-16e29a4684e5)
 
 ### Revisões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 25/08/2025 | Proposta de arquitetura de backend | Matheus Nantes |
-| 2.0 | 27/08/2025 | Revisão e reescrita geral do arquivo | Sidney Kenzo |
+| 1.1 | 27/08/2025 | Revisão e reescrita geral do arquivo | Sidney Kenzo |
+| 1.2 | 01/10/2025 | Alteração total sobre os padrões arquiteturais | Sidney Kenzo |
