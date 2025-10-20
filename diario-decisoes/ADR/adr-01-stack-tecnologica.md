@@ -13,7 +13,8 @@ Neste documento:
 3.  [Decisão](#decisão)
 4.  [Consequências](#consequências)
 5.  [Referências](#referências)
-6.  [Revisões](#revisões)
+6.  [Versões](#versões)
+7.  [Revisões](#revisões)
 
 ### Contexto
 

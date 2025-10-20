@@ -13,7 +13,8 @@ Neste documento:
 3.  [Decisão](#decisão)
 4.  [Consequências](#consequências)
 5.  [Referências](#referências)
-6.  [Revisões](#revisões)
+6.  [Versões](#versões)
+7.  [Revisões](#revisões)
 
 ### Contexto
 
@@ -105,8 +106,14 @@ decisivos para a equipe.
 
 - [Documentação oficial do Github Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects)
 
-### Revisões
+### Versões
 
 | Versão | Data     | Descrição      | Responsável |
 | ------ | -------- | -------------- | ----------- |
 | 1.0    | 12/08/25 | Versão inicial | Gabriel-Benito  |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+|  |  |  

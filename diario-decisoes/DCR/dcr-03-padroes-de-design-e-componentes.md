@@ -13,7 +13,8 @@ Neste documento:
 3.  [Decisão](#decisão)
 4.  [Consequências](#consequências)
 5.  [Referências](#referências)
-6.  [Revisões](#revisões)
+6.  [Versões](#versões)
+7.  [Revisões](#revisões) 
 
 ### Contexto
 
@@ -61,8 +62,14 @@ Essa escolha foi motivada pela necessidade de uma solução que combine velocida
 * [Figma Documentation](https://help.figma.com/)
 * [Design Systems](https://www.nngroup.com/articles/design-systems-101/)
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | - Matheus Nantes |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+|  |  |  
