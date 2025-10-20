@@ -75,7 +75,7 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
   <img alt="Diagrama de Contexto" src="../../diagramas/banco de dados/Diagrama BD.png" width="2087" height="1075" />
 </p>
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
@@ -83,3 +83,9 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 | 1.1 | 21/08/2025 | Correção importante + adição dos padrões MVP e MVC | Sidney Kenzo |
 | 1.2 | 22/09/2025 | Adição das imagens | Sidney Kenzo |
 | 1.3 | 01/10/2025 | Alteração sobre os padrões arquiteturais | Sidney Kenzo |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+|  |  |  

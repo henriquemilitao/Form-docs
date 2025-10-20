@@ -33,7 +33,7 @@ O projeto precisa de uma infraestrutura que garanta a consistência do ambiente 
 
 A equipe decidiu utilizar o **Docker** para a contêinerização, com um contêiner separado para o frontend, backend e banco de dados. O banco de dados escolhido é o **PostgreSQL**.
 
-Essa decisão foi tomada para garantir a **portabilidade** e a **consistência** do ambiente em todas as etapas de desenvolvimento. A separação em contêineres independentes (front, back, banco) permite que cada serviço seja escalado de forma isolada, atendendo aos requisitos de um sistema com (100) entidades e um fluxo de dados síncrono. O PostgreSQL foi escolhido por sua rapidez, integridade de dados, vasta comunidade de suporte e alta compatibilidade com o formato Json, necessário para formatação de alguns dados.
+Essa decisão foi tomada para garantir a **portabilidade** e a **consistência** do ambiente em todas as etapas de desenvolvimento. A separação em contêineres independentes (front, back, banco) permite que cada serviço seja escalado de forma isolada, atendendo aos requisitos de um sistema com algumas entidades e um fluxo de dados síncrono. O PostgreSQL foi escolhido por sua rapidez, integridade de dados, vasta comunidade de suporte e alta compatibilidade com o formato Json, necessário para formatação de alguns dados.
 
 **Data:** 14/08/2025
 
@@ -58,10 +58,17 @@ Essa decisão foi tomada para garantir a **portabilidade** e a **consistência**
 * [Docker Documentation](https://docs.docker.com/)
 * [PostgreSQL Documentation](https://www.postgresql.org/docs/current/)
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | Matheus Nantes |
 | 1.1 | 14/08/2025 | Decisões críticas sobre arquitetura | Sidney Kenzo |
 | 1.2 | 27/08/2025 | Mudança de arquitetura em relação ao banco de dados | Sidney Kenzo |
+| 1.3 | 20/10/2025 | Pequena correção no número de entidades | Sidney Kenzo |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+| 20/10/2025 | Sidney Kenzo |  

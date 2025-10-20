@@ -62,10 +62,16 @@ A escolha por esse padrão foi motivada pelo alto número de funcionalidades e e
 
 * [Controller-Service-Repository](https://tom-collings.medium.com/controller-service-repository-16e29a4684e5)
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 25/08/2025 | Proposta de arquitetura de backend | Matheus Nantes |
 | 1.1 | 27/08/2025 | Revisão e reescrita geral do arquivo | Sidney Kenzo |
 | 1.2 | 01/10/2025 | Alteração total sobre os padrões arquiteturais | Sidney Kenzo |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+|  |  |  

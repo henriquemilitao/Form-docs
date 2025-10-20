@@ -65,9 +65,15 @@ Essa escolha foi motivada pela coerência técnica, pois ambos os frameworks sã
 * [Estudo de Caso sobre a arquitetura da Netflix com Node.js e TypeScript](https://medium.com/netflix-techblog/netflix-server-side-javascript-and-the-future-of-node-js-in-the-enterprise-5a8220cfc38a)
 * [Artigo sobre React na Uber](https://eng.uber.com/react-in-production/)
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | - Matheus Nantes |
 | 2.0 | 14/08/2025 | Revisão e alteração para ADR | -Cauê Moraes |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+|  |  |  
