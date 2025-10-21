@@ -14,7 +14,8 @@ Neste documento:
 3. [Decisão](#decisão)  
 4. [Consequências](#consequências)  
 5. [Referências](#referências)  
-6. [Revisões](#revisões)  
+6. [Versões](#versões) 
+7. [Revisões](#revisões)  
 
 ### Contexto
 
@@ -63,8 +64,14 @@ A equipe decidiu **não realizar as etapas de Revisão Técnica e Feature Mappin
 - [Lean Inception](https://www.caroli.org/lean-inception/)  
 - Documento de registro da [Lean Inception Relâmpago](./lean_inception_relampago.md)  
 
+### Versões
+
+| Versão | Data | Descrição | Responsável |
+| :---- | :---- | :---- | :---- |
+| 1.0 | 19/08/2025 | Criação do documento | Gabriel Benito |
+
 ### Revisões
 
-| Versão | Data       | Descrição                                      | Responsável       |
-| :----: | ---------- | ---------------------------------------------- | ----------------- |
-|  1.0   | 19/08/2025 | Criação do documento                          | Gabriel Benito    |
+| Data |  Responsável |
+| :---- | :---- |
+| 21/10/2025 | Cauê Moraes |  

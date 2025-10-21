@@ -13,7 +13,8 @@ Neste documento:
 3.  [Decisão](#decisão)
 4.  [Consequências](#consequências)
 5.  [Referências](#referências)
-6.  [Revisões](#revisões)
+6.  [Versões](#versões)
+7.  [Revisões](#revisões)
 
 ### Contexto
 
@@ -64,9 +65,15 @@ O padrão View/Container se integra naturalmente ao backend em NestJS, que forne
 * [Container/View Pattern in React inc.hooks](https://dev.to/ornio/container-view-pattern-in-react-inc-hooks-5404)
 * [Container/Presentational Pattern](https://javascriptpatterns.vercel.app/patterns/react-patterns/conpres)
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 25/08/2025 | Proposta de arquitetura de frontend com React | Matheus Nantes |
-| 1.1 | 01/10/2025 | Reescrita para melhor alinhar com a nova decisão do backend | Matheus Nantes |
+| 1.1 | 01/10/2025 | Reescrita para alinhar com as mudanças descritas na ADR-03 | Matheus Nantes |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+| 21/10/2025 | Cauê Moraes |  

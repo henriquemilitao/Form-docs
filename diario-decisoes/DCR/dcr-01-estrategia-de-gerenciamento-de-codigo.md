@@ -13,7 +13,8 @@ Neste documento:
 3.  [Decisão](#decisão)
 4.  [Consequências](#consequências)
 5.  [Referências](#referências)
-6.  [Revisões](#revisões)
+6.  [Versões](#versões)
+7.  [Revisões](#revisões)
 
 ### Contexto
 
@@ -63,8 +64,14 @@ Essa decisão foi motivada pela simplicidade e pela velocidade que o GitHub Flow
 * [GitHub Flow](https://docs.github.com/en/get-started/quickstart/github-flow)
 * [Husky Documentation](https://typicode.github.io/husky/)
 
-### Revisões
+### Versões
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
 | 1.0 | 14/08/2025 | Versão inicial | - Matheus Nantes |
+
+### Revisões
+
+| Data |  Responsável |
+| :---- | :---- |
+| 21/10/2025 | Cauê Moraes |  
