@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [DCR-06] Estratégia de levantamento de requisitos com histórias de usuário com critérios de aceitação
+## [DCR-06] Estratégia de levantamento de requisitos com histórias de usuário e critérios de aceitação
 
 </div>
 
