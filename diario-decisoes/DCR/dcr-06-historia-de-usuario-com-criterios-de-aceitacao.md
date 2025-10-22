@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [DCR-06] História de usuário com critério de aceitação
+## [DCR-06] Estratégia de levantamento de requisitos com histórias de usuário com critérios de aceitação
 
 </div>
 
@@ -22,7 +22,7 @@ Para entregar valor real ao usuário dentro de uma metodologia ágil, é fundame
 
 ### Opções
 
-Foram consideradas as seguintes opções para organização do desenvolvimento:
+Foram consideradas as seguintes opções para organização dos requisitos:
 
 * **História de Usuário:** Descrever o que o usuário precisa fazer, muito focada na experiência do usuário.
     * **Prós:** Facilita o entendimento de valor de negócio e ajuda o time a priorizar as tarefas mais críticas.
