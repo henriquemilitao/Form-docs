@@ -66,12 +66,12 @@ A equipe decidiu **não realizar as etapas de Revisão Técnica e Feature Mappin
 
 ### Versões
 
-| Versão | Data       | Descrição                                      | Responsável       |
-| :----: | ---------- | ---------------------------------------------- | ----------------- |
-|  1.0   | 19/08/2025 | Criação do documento                          | Gabriel Benito    |
+| Versão | Data | Descrição | Responsável |
+| :---- | :---- | :---- | :---- |
+| 1.0 | 19/08/2025 | Criação do documento | Gabriel Benito |
 
 ### Revisões
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

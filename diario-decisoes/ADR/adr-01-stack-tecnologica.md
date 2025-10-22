@@ -77,4 +77,4 @@ Essa escolha foi motivada pela coerência técnica, pois ambos os frameworks sã
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

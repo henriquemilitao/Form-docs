@@ -88,4 +88,4 @@ O modelo C4 considera as estruturas estáticas de um sistema de software em term
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

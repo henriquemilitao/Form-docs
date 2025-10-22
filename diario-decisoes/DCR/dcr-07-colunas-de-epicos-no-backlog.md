@@ -2,7 +2,7 @@
 
 <img alt="Cabeçalho UFMS" src="/.assets/cabecalho_docs.png" />
 
-## [DCR-07] Colunas de épicos no backlog
+## [DCR-07] Colunas de épicos no quadro de tarefas do GitHub
 
 </div>
 
@@ -16,12 +16,12 @@ Neste documento:
 
 ### Contexto
 
-Durante a definição da estrutura do backlog de tarefas, a equipe avaliou diferentes formas de organização, como a separação por sprints, por status das tarefas (a fazer, em andamento, concluído) ou por tipos de atividade (frontend, backend, documentação). Após análise das necessidades do projeto e da metodologia adotada, surgiu a concepção de estruturar o backlog de forma híbrida, com colunas representando os épicos e as demais colunas, destrinchando cada história em várias funcionalidades.
+Durante a definição da estrutura do backlog de tarefas, a equipe avaliou diferentes formas de organização, como a separação por sprints, por status das tarefas (a fazer, em andamento, concluído) ou por tipos de atividade (frontend, backend, documentação). Após análise das necessidades do projeto e da metodologia adotada, surgiu a concepção de estruturar o backlog de forma híbrida, com uma coluna representando os épicos e as demais colunas, destrinchando cada história em várias funcionalidades.
 
 
 ### Decisão
 
-Com a estrutura do backlog de forma híbrida, destrinchando cada história em várias funcionalidades e permitindo filtro delas entre status e tipo, isso nos permite agrupar tarefas relacionadas a um mesmo contexto funcional, facilitando a visualização do progresso de cada grande entrega e o entendimento do escopo de cada parte do sistema. A divisão por épicos também melhora a priorização das demandas e cadeia de dependências.
+Com a estrutura do backlog de forma híbrida, destrinchando cada história em várias funcionalidades e permitindo melhor rastreabilidade. Isso nos permite agrupar tarefas relacionadas a um mesmo contexto funcional, facilitando a visualização do progresso de cada grande entrega e o entendimento do escopo de cada parte do sistema. A divisão por épicos também melhora a priorização das demandas e cadeia de dependências.
 
 **Data:** 20/10/2025
 
@@ -52,4 +52,4 @@ Com a estrutura do backlog de forma híbrida, destrinchando cada história em v�
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

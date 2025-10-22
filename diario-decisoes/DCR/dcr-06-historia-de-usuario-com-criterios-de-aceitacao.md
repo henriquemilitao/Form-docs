@@ -71,4 +71,4 @@ Essa decisão foi baseada na percepção de que há mais valor em focar no “o 
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

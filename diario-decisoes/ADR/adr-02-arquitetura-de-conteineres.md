@@ -34,7 +34,7 @@ O projeto precisa de uma infraestrutura que garanta a consistência do ambiente 
 
 A equipe decidiu utilizar o **Docker** para a contêinerização, com um contêiner separado para o frontend, backend e banco de dados. O banco de dados escolhido é o **PostgreSQL**.
 
-Essa decisão foi tomada para garantir a **portabilidade** e a **consistência** do ambiente em todas as etapas de desenvolvimento. A separação em contêineres independentes (front, back, banco) permite que cada serviço seja escalado de forma isolada, atendendo aos requisitos de um sistema com algumas entidades e um fluxo de dados síncrono. O PostgreSQL foi escolhido por sua rapidez, integridade de dados, vasta comunidade de suporte e alta compatibilidade com o formato Json, necessário para formatação de alguns dados.
+Essa decisão foi tomada para garantir a **portabilidade** e a **consistência** do ambiente em todas as etapas de desenvolvimento. A separação em contêineres independentes (front, back, banco) permite que cada serviço seja escalado de forma isolada, atendendo aos requisitos de um sistema com 10 módulos, serviço de semeamento extenso e um fluxo de dados síncrono. O PostgreSQL foi escolhido por sua rapidez, integridade de dados, vasta comunidade de suporte e alta compatibilidade com o formato Json, necessário para formatação de alguns dados.
 
 **Data:** 14/08/2025
 
@@ -73,3 +73,4 @@ Essa decisão foi tomada para garantir a **portabilidade** e a **consistência**
 | Data |  Responsável |
 | :---- | :---- |
 | 20/10/2025 | Sidney Kenzo |  
+| 21/10/2025 | Cauê Moraes |  

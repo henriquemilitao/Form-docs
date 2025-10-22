@@ -66,10 +66,10 @@ Essa escolha foi motivada pela necessidade de uma solução que combine velocida
 
 | Versão | Data | Descrição | Responsável |
 | :---- | :---- | :---- | :---- |
-| 1.0 | 14/08/2025 | Versão inicial | - Matheus Nantes |
+| 1.0 | 14/08/2025 | Versão inicial | Matheus Nantes |
 
 ### Revisões
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

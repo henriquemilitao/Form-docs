@@ -74,4 +74,4 @@ Essa decisão foi motivada pela simplicidade e pela velocidade que o GitHub Flow
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

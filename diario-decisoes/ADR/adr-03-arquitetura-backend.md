@@ -14,7 +14,7 @@ Neste documento:
 4.  [Consequências](#consequências)
 5.  [Referências](#referências)
 6.  [Versões](#versões)
-6.  [Revisões](#revisões)
+7.  [Revisões](#revisões)
 
 ### Contexto
 
@@ -75,4 +75,4 @@ A escolha por esse padrão foi motivada pelo alto número de funcionalidades e e
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  

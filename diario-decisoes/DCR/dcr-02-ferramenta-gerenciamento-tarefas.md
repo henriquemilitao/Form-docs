@@ -116,4 +116,4 @@ decisivos para a equipe.
 
 | Data |  Responsável |
 | :---- | :---- |
-|  |  |  
+| 21/10/2025 | Cauê Moraes |  
